@@ -1,7 +1,7 @@
 <?php
 // ГК ГАЗЭКСПЕРТ — обработчик заявок.
 // Для смены адреса задайте переменную окружения ORDER_RECIPIENT или измените адрес ниже.
-$recipient = getenv('ORDER_RECIPIENT') ?: 'velnandro2002@gmail.com';
+$recipient = getenv('ORDER_RECIPIENT') ?: 'https://formspree.io/f/xrpqwkdp';
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
 
