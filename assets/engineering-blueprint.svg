@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" fill="none">
+<defs><pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" stroke="#8D9A90" stroke-opacity=".18" stroke-width="1"/></pattern><linearGradient id="l" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#D8D1C2"/><stop offset="1" stop-color="#9EADA1"/></linearGradient></defs>
+<rect width="1200" height="760" fill="url(#g)"/>
+<g stroke="url(#l)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity=".72">
+<path d="M70 440H250V330H420V220H620V330H830V430H1090"/><path d="M250 440V610H420V500H620V430H830"/><path d="M420 220V100H620V220M830 330V180H1010V330"/>
+<rect x="370" y="175" width="100" height="45" rx="8"/><rect x="570" y="285" width="100" height="45" rx="8"/><rect x="920" y="285" width="100" height="45" rx="8"/>
+<circle cx="250" cy="440" r="20"/><circle cx="420" cy="330" r="20"/><circle cx="620" cy="330" r="20"/><circle cx="830" cy="430" r="20"/><circle cx="1010" cy="330" r="20"/>
+<path d="M239 429L261 451M261 429L239 451M409 319L431 341M431 319L409 341M609 319L631 341M631 319L609 341M819 419L841 441M841 419L819 441"/>
+<path d="M132 420V460M112 440H152M1060 410V450M1040 430H1080"/>
+</g>
+<g fill="#D8D1C2" font-family="Arial,sans-serif" font-size="15" letter-spacing="3" opacity=".78"><text x="72" y="405">GAS INPUT</text><text x="360" y="150">METERING</text><text x="565" y="260">CONTROL</text><text x="902" y="260">REGULATION</text><text x="1005" y="470">OUTPUT</text></g>
+<g stroke="#AAB9AD" stroke-width="1.5" opacity=".5"><path d="M70 670H330M70 685H230M870 90H1110M940 105H1110"/><circle cx="1035" cy="100" r="38" stroke-dasharray="5 8"/><path d="M1035 76V100L1052 110"/></g>
+</svg>
