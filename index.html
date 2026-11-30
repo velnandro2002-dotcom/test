@@ -1,0 +1,1578 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#080D12" />
+  <link rel="icon" type="image/png" href="assets/favicon-gk.png" />
+  <meta name="description" content="ГК ГАЗЭКСПЕРТ — инженерные решения полного цикла: проектирование, поставка газового оборудования, метрология, монтаж, сдача и обслуживание объектов по России." />
+  <title>ГК ГАЗЭКСПЕРТ — инженерные решения полного цикла</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Golos+Display:wght@400;500;600;700&family=Onest:wght@400;500;600;700;800&display=swap');
+    :root {
+      --night:#20292d; --night2:#2b363b; --night3:#3b484c; --ink:#263237;
+      --muted:#7c8789; --blue:#718487; --blue2:#bcc7c2; --acid:#c8c0b1;
+      --paper:#f4f3ef; --white:#fff; --line:rgba(38,50,55,.12);
+      --radius:26px; --max:1320px; --ease:cubic-bezier(.2,.75,.25,1);
+      --shadow:0 24px 80px rgba(8,20,29,.16);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:Onest,Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    body::selection{background:var(--acid);color:var(--night)}
+    a{color:inherit;text-decoration:none}
+    button,input,textarea,select{font:inherit}
+    button{cursor:pointer}
+    img,video{display:block;max-width:100%}
+    .container{width:min(var(--max),calc(100% - 64px));margin-inline:auto}
+    .section{padding:126px 0;position:relative}
+    .eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--blue)}
+    .eyebrow::before{content:"";width:28px;height:2px;background:currentColor}
+    .display{font-family:"Golos Display",Onest,sans-serif;font-weight:600;letter-spacing:-.065em;line-height:.98}
+    .section-title{font-family:"Golos Display",Onest,sans-serif;font-size:clamp(38px,5vw,68px);font-weight:600;line-height:.99;letter-spacing:-.065em;margin:18px 0 0;max-width:850px}
+    .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:36px;margin-bottom:54px}
+    .section-head p{max-width:390px;margin:0;color:var(--muted);font-size:14px;line-height:1.8}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:15px;border:0;border-radius:999px;padding:16px 21px;font-size:12px;font-weight:800;letter-spacing:.01em;transition:transform .35s var(--ease),background .35s,border .35s,box-shadow .35s;position:relative;overflow:hidden}
+    .btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.25),transparent 65%);transform:translateX(-130%);transition:transform .65s var(--ease)}
+    .btn:hover::after{transform:translateX(130%)}
+    .btn:hover{transform:translateY(-3px)}
+    .btn-primary{background:var(--acid);color:var(--night);box-shadow:0 12px 30px rgba(216,243,106,.13)}
+    .btn-primary:hover{background:#e5ff83;box-shadow:0 18px 36px rgba(216,243,106,.22)}
+    .btn-ghost{color:#fff;border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.06);backdrop-filter:blur(12px)}
+    .btn-ghost:hover{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.65)}
+    .btn-dark{background:var(--night);color:#fff}
+    .btn-dark:hover{background:#203542}
+    .arrow{font-size:17px;line-height:1;transition:transform .3s var(--ease)}
+    .btn:hover .arrow{transform:translate(3px,-2px)}
+
+    /* Progress + navigation */
+    .scroll-progress{position:fixed;z-index:100;top:0;left:0;height:3px;width:0;background:var(--acid);box-shadow:0 0 12px rgba(216,243,106,.7)}
+    .site-header{position:fixed;z-index:90;top:12px;left:0;width:100%;transition:top .35s var(--ease)}
+    .nav-shell{height:74px;padding:0 18px 0 22px;display:flex;align-items:center;justify-content:space-between;border:1px solid rgba(255,255,255,.2);border-radius:20px;background:rgba(10,22,31,.44);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:#fff;transition:height .35s,background .35s,border .35s,box-shadow .35s}
+    .site-header.scrolled{top:8px}
+    .site-header.scrolled .nav-shell{height:64px;background:rgba(8,18,26,.93);border-color:rgba(255,255,255,.1);box-shadow:0 12px 40px rgba(0,0,0,.18)}
+    .brand{display:flex;align-items:center;gap:11px;min-width:215px}
+    .brand-mark{width:39px;height:39px;border:1px solid rgba(216,243,106,.65);border-radius:12px;display:grid;place-items:center;color:var(--acid);font-family:"Golos Display";font-weight:700;font-size:13px;letter-spacing:-.08em;background:rgba(216,243,106,.07)}
+    .brand-name{display:flex;flex-direction:column;font-size:14px;line-height:1.08;font-weight:800;letter-spacing:.08em}
+    .brand-name small{margin-top:5px;font-size:8px;letter-spacing:.17em;font-weight:700;color:#9badb8}
+    .nav-links{display:flex;align-items:center;gap:clamp(15px,2vw,29px);font-size:11px;font-weight:750;color:rgba(255,255,255,.78)}
+    .nav-links a{position:relative;padding:9px 0;transition:color .25s}
+    .nav-links a::after{content:"";position:absolute;left:0;right:100%;bottom:2px;height:1px;background:var(--acid);transition:right .3s var(--ease)}
+    .nav-links a:hover{color:#fff}.nav-links a:hover::after{right:0}
+    .nav-right{display:flex;align-items:center;gap:14px}
+    .nav-cta{padding:12px 16px;font-size:10px}
+    .menu-toggle{display:none;width:43px;height:43px;border:1px solid rgba(255,255,255,.27);border-radius:13px;background:transparent;color:#fff;font-size:19px}
+
+    /* Hero */
+    .hero{position:relative;min-height:790px;height:min(930px,100svh);display:flex;align-items:center;overflow:hidden;background:var(--night);color:white;isolation:isolate}
+    .hero-media,.hero-shade,.hero-grain{position:absolute;inset:0}
+    .hero-media video{width:100%;height:100%;object-fit:cover;opacity:.67;transform:scale(1.035);animation:hero-drift 22s ease-in-out infinite alternate}
+    .hero-shade{background:linear-gradient(90deg,rgba(5,15,23,.94) 0%,rgba(5,15,23,.74) 43%,rgba(5,15,23,.23) 100%),linear-gradient(0deg,rgba(5,15,23,.88),transparent 45%)}
+    .hero-grain{opacity:.13;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E")}
+    .hero-spot{position:absolute;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(43,143,193,.2),transparent 68%);pointer-events:none;transform:translate(-50%,-50%);z-index:1;mix-blend-mode:screen}
+    .hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:70px;align-items:end;padding-top:115px;padding-bottom:118px}
+    .hero-copy{max-width:900px}
+    .hero-kicker{display:flex;align-items:center;gap:12px;color:var(--acid);font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;animation:rise-in .8s .15s both}
+    .live-dot{width:7px;height:7px;border-radius:50%;background:var(--acid);box-shadow:0 0 0 0 rgba(216,243,106,.55);animation:pulse 2s infinite}
+    .hero h1{max-width:940px;margin:28px 0 25px;font-family:"Golos Display",Onest,sans-serif;font-size:clamp(52px,7vw,100px);line-height:.94;letter-spacing:-.075em;font-weight:600;animation:rise-in .9s .25s both}
+    .hero h1 span{display:block;color:var(--blue2)}
+    .hero-lead{max-width:660px;margin:0;color:rgba(255,255,255,.75);font-size:clamp(15px,1.35vw,18px);line-height:1.8;animation:rise-in .85s .4s both}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:35px;animation:rise-in .85s .52s both}
+    .hero-meta{display:flex;gap:26px;flex-wrap:wrap;margin-top:38px;color:rgba(255,255,255,.55);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;animation:rise-in .85s .62s both}
+    .hero-meta span{display:flex;align-items:center;gap:9px}.hero-meta span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--blue2)}
+    .hero-side{align-self:end;margin-bottom:42px;padding:22px;border:1px solid rgba(255,255,255,.24);border-radius:22px;background:rgba(13,30,42,.49);backdrop-filter:blur(16px);animation:rise-in 1s .55s both;transition:transform .5s var(--ease),background .5s}
+    .hero-side:hover{transform:translateY(-8px);background:rgba(13,30,42,.68)}
+    .hero-side small{display:block;color:#a8bac4;text-transform:uppercase;letter-spacing:.15em;font-size:9px;font-weight:800}
+    .hero-side strong{display:block;margin:10px 0 4px;color:var(--acid);font-family:"Golos Display";font-size:67px;line-height:.9;letter-spacing:-.08em}
+    .hero-side p{margin:10px 0 0;color:rgba(255,255,255,.68);font-size:11px;line-height:1.65}
+    .hero-bottom{position:absolute;z-index:3;bottom:0;left:0;width:100%;border-top:1px solid rgba(255,255,255,.17);background:rgba(5,15,23,.34);backdrop-filter:blur(10px)}
+    .hero-bottom .container{display:flex;justify-content:space-between;gap:18px;overflow:hidden}
+    .hero-bottom span{white-space:nowrap;padding:19px 0;color:rgba(255,255,255,.68);font-size:9px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+    .hero-bottom span::after{content:"/";margin-left:24px;color:var(--acid)}
+    .scroll-cue{position:absolute;z-index:3;right:30px;bottom:117px;display:flex;align-items:center;gap:12px;color:rgba(255,255,255,.5);font-size:9px;letter-spacing:.18em;text-transform:uppercase;writing-mode:vertical-rl}
+    .scroll-cue i{display:block;width:1px;height:48px;background:linear-gradient(var(--acid),transparent);animation:scrollline 1.8s ease-in-out infinite}
+
+    /* Ticker / stats */
+    .ticker{overflow:hidden;background:var(--acid);color:var(--night);padding:13px 0}
+    .ticker-track{display:flex;width:max-content;gap:28px;animation:marquee 33s linear infinite}
+    .ticker-item{display:flex;align-items:center;gap:28px;white-space:nowrap;font-family:"Golos Display";font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+    .ticker-item::after{content:"✳";font-size:16px}
+    .stats-band{background:#fff;padding:39px 0}
+    .stats-grid{display:grid;grid-template-columns:1.15fr 1fr 1fr 1fr;align-items:center}
+    .stat-main{display:flex;align-items:center;gap:17px;padding-right:24px}
+    .stat-main strong{font-family:"Golos Display";font-size:58px;line-height:1;color:var(--blue);letter-spacing:-.08em}
+    .stat-main span{max-width:130px;font-size:12px;font-weight:800;line-height:1.35}
+    .stat{padding:7px 25px;border-left:1px solid var(--line)}
+    .stat strong{display:block;font-size:13px;font-weight:800}.stat span{font-size:10px;color:var(--muted)}
+
+    /* Intro bento */
+    .intro{background:var(--paper)}
+    .intro-layout{display:grid;grid-template-columns:.94fr 1.06fr;gap:8%;align-items:center}
+    .intro-copy h2{margin:17px 0 23px;font-family:"Golos Display";font-size:clamp(40px,5vw,67px);line-height:.98;letter-spacing:-.07em;font-weight:600}
+    .intro-copy h2 em{font-style:normal;color:var(--blue)}
+    .intro-copy p{color:var(--muted);font-size:14px;line-height:1.9;max-width:560px}
+    .intro-list{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;margin-top:29px}
+    .intro-list span{display:flex;gap:10px;align-items:flex-start;font-size:11px;font-weight:800;line-height:1.45}
+    .check{flex:0 0 21px;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;background:#e4edf0;color:var(--blue);font-size:11px}
+    .intro-collage{display:grid;grid-template-columns:1.1fr .9fr;grid-template-rows:230px 190px;gap:12px;position:relative}
+    .photo-tile{overflow:hidden;border-radius:22px;position:relative;background:#d7e0e4}
+    .photo-tile img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease),filter .7s}
+    .photo-tile:hover img{transform:scale(1.07);filter:saturate(1.15)}
+    .photo-tile:first-child{grid-row:span 2}
+    .photo-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,16,24,.55),transparent 55%);opacity:.7;transition:opacity .4s}
+    .photo-tile:hover::after{opacity:.45}
+    .photo-label{position:absolute;z-index:2;left:17px;bottom:16px;color:#fff;font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+    .intro-stamp{position:absolute;z-index:4;right:-20px;top:-23px;width:112px;height:112px;border-radius:50%;display:grid;place-items:center;text-align:center;background:var(--acid);color:var(--night);font-family:"Golos Display";font-size:10px;font-weight:700;line-height:1.3;letter-spacing:.02em;transform:rotate(9deg);box-shadow:0 16px 40px rgba(19,31,37,.16);animation:slow-spin 26s linear infinite}
+
+    /* Services */
+    .services{background:#fff}
+    .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .service-card{min-height:345px;position:relative;overflow:hidden;border-radius:23px;background:var(--night2);color:white;isolation:isolate;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+    .service-card:hover{transform:translateY(-8px);box-shadow:0 26px 56px rgba(8,24,34,.19)}
+    .service-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;transition:transform .9s var(--ease),opacity .7s}
+    .service-card:hover img{transform:scale(1.09);opacity:.76}
+    .service-card::after{content:"";position:absolute;z-index:0;inset:0;background:linear-gradient(180deg,rgba(5,16,24,.1) 0%,rgba(5,16,24,.35) 35%,rgba(5,16,24,.94) 100%)}
+    .service-card-content{position:absolute;z-index:1;inset:0;padding:24px;display:flex;flex-direction:column}
+    .service-topline{display:flex;justify-content:space-between;align-items:center}
+    .service-no{color:rgba(255,255,255,.63);font-size:10px;font-weight:800;letter-spacing:.16em}
+    .service-icon{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.4);display:grid;place-items:center;color:var(--acid);font-size:17px;backdrop-filter:blur(8px);transition:background .35s,transform .35s}
+    .service-card:hover .service-icon{background:var(--acid);color:var(--night);transform:rotate(45deg)}
+    .service-bottom{margin-top:auto;max-width:370px}
+    .service-bottom small{display:block;margin-bottom:10px;color:var(--acid);font-size:9px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+    .service-bottom h3{margin:0 0 10px;font-family:"Golos Display";font-size:26px;line-height:1.05;letter-spacing:-.04em}
+    .service-bottom p{max-width:340px;margin:0;color:rgba(255,255,255,.68);font-size:11px;line-height:1.7}
+    .service-arrow{position:absolute;right:23px;bottom:24px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--acid);color:var(--night);font-size:17px;transition:transform .35s var(--ease)}
+    .service-card:hover .service-arrow{transform:rotate(45deg)}
+
+    /* Full cycle interactive */
+    .cycle{overflow:hidden;background:var(--night);color:#fff}
+    .cycle::before{content:"";position:absolute;right:-220px;top:-200px;width:650px;height:650px;border:1px solid rgba(102,197,232,.16);border-radius:50%;box-shadow:0 0 0 75px rgba(102,197,232,.025),0 0 0 150px rgba(102,197,232,.018),0 0 0 225px rgba(102,197,232,.012)}
+    .cycle .eyebrow{color:var(--blue2)}.cycle .section-title{color:#fff}.cycle .section-head p{color:#a7b6bf}
+    .cycle-stage{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:stretch;position:relative;z-index:1}
+    .cycle-tabs{display:grid;gap:7px;align-content:start}
+    .cycle-tab{display:grid;grid-template-columns:40px 1fr 20px;align-items:center;gap:15px;text-align:left;border:1px solid transparent;border-radius:16px;padding:16px 17px;background:transparent;color:rgba(255,255,255,.54);transition:background .35s,border .35s,color .35s,transform .35s;}
+    .cycle-tab:hover{background:rgba(255,255,255,.05);color:#fff;transform:translateX(4px)}
+    .cycle-tab[aria-selected="true"]{background:rgba(255,255,255,.085);border-color:rgba(102,197,232,.32);color:#fff}
+    .cycle-tab b{font-family:"Golos Display";font-size:12px;color:var(--blue2)}
+    .cycle-tab span{font-size:14px;font-weight:800}.cycle-tab i{font-style:normal;font-size:16px;opacity:.6}
+    .cycle-tab[aria-selected="true"] i{color:var(--acid);opacity:1;transform:translateX(2px)}
+    .cycle-detail{position:relative;min-height:490px;border-radius:27px;overflow:hidden;background:#1a3342;isolation:isolate}
+    .cycle-detail img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75;transition:opacity .4s,transform 1s var(--ease)}
+    .cycle-detail.switching img{opacity:.1;transform:scale(1.06)}
+    .cycle-detail::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,19,28,.9),rgba(7,19,28,.16)),linear-gradient(0deg,rgba(7,19,28,.7),transparent 60%)}
+    .cycle-detail-content{position:absolute;z-index:2;left:34px;right:34px;bottom:33px;max-width:530px}
+    .cycle-detail-content small{color:var(--acid);text-transform:uppercase;letter-spacing:.17em;font-size:9px;font-weight:800}
+    .cycle-detail-content h3{font-family:"Golos Display";font-size:clamp(28px,3vw,42px);line-height:1;letter-spacing:-.055em;margin:11px 0}
+    .cycle-detail-content p{color:rgba(255,255,255,.72);font-size:12px;line-height:1.8;margin:0;max-width:470px}
+    .cycle-detail-cta{margin-top:19px;display:inline-flex;align-items:center;gap:10px;color:#fff;font-size:11px;font-weight:800;border-bottom:1px solid rgba(216,243,106,.7);padding-bottom:7px}
+    .cycle-bottom{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:48px;padding-top:25px;border-top:1px solid rgba(255,255,255,.13);color:rgba(255,255,255,.55);font-size:11px}
+
+    /* Equipment catalog teaser */
+    .equipment{background:#eaf0f1}
+    .equipment .section-head{align-items:flex-end}
+    .filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+    .filter-btn{border:1px solid rgba(20,35,45,.15);border-radius:999px;padding:10px 15px;background:transparent;color:#66757d;font-size:10px;font-weight:800;transition:all .3s}
+    .filter-btn:hover,.filter-btn.active{background:var(--night);color:#fff;border-color:var(--night);transform:translateY(-2px)}
+    .equip-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .equip-card{position:relative;overflow:hidden;border-radius:20px;background:#fff;min-height:300px;transition:transform .4s var(--ease),box-shadow .4s;animation:card-in .5s both}
+    .equip-card:hover{transform:translateY(-7px);box-shadow:0 20px 46px rgba(12,35,48,.12)}
+    .equip-card[hidden]{display:none}
+    .equip-image{height:172px;overflow:hidden;background:#d9e2e4;position:relative}
+    .equip-image img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+    .equip-card:hover .equip-image img{transform:scale(1.08)}
+    .equip-image::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,21,30,.12),transparent)}
+    .equip-body{padding:18px 18px 20px}
+    .equip-body small{display:block;color:var(--blue);font-size:9px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+    .equip-body h3{font-size:15px;line-height:1.25;margin:8px 0 7px;letter-spacing:-.02em}
+    .equip-body p{margin:0;color:var(--muted);font-size:10px;line-height:1.65}
+    .equip-cta{display:flex;justify-content:space-between;align-items:center;margin-top:15px;color:var(--blue);font-size:10px;font-weight:800}
+    .equip-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:28px;padding:22px 25px;background:#fff;border-radius:18px}
+    .equip-foot p{margin:0;font-size:12px;font-weight:750}.equip-foot small{display:block;margin-top:4px;color:var(--muted);font-size:10px;font-weight:500}
+
+    /* Industries */
+    .industries{background:#fff}
+    .industry-grid{display:grid;grid-template-columns:1.1fr .9fr .9fr;grid-template-rows:250px 250px;gap:14px}
+    .industry-card{position:relative;overflow:hidden;border-radius:22px;background:var(--night2);color:#fff;isolation:isolate}
+    .industry-card:first-child{grid-row:span 2}
+    .industry-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.72;transition:transform .9s var(--ease),opacity .5s}
+    .industry-card:hover img{transform:scale(1.08);opacity:.9}
+    .industry-card::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,17,25,.9),rgba(5,17,25,.04) 70%)}
+    .industry-copy{position:absolute;z-index:1;left:22px;right:22px;bottom:20px;transform:translateY(4px);transition:transform .4s}
+    .industry-card:hover .industry-copy{transform:translateY(0)}
+    .industry-copy small{color:var(--acid);font-size:9px;letter-spacing:.16em;font-weight:800;text-transform:uppercase}
+    .industry-copy h3{font-family:"Golos Display";font-size:24px;line-height:1.06;letter-spacing:-.04em;margin:8px 0 0;max-width:360px}
+    .industry-card:first-child .industry-copy h3{font-size:36px}
+
+    /* Projects / visual proof */
+    .projects{background:var(--paper)}
+    .project-feature{display:grid;grid-template-columns:1.1fr .9fr;gap:15px}
+    .project-main{position:relative;min-height:500px;overflow:hidden;border-radius:25px;background:#152733;color:white}
+    .project-main img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+    .project-main:hover img{transform:scale(1.045)}
+    .project-main::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,16,24,.9),rgba(4,16,24,.05) 72%)}
+    .project-main-copy{position:absolute;z-index:1;bottom:28px;left:30px;right:30px}
+    .project-main-copy small{color:var(--acid);font-size:9px;letter-spacing:.17em;font-weight:800;text-transform:uppercase}
+    .project-main-copy h3{font-family:"Golos Display";font-size:34px;line-height:1.05;letter-spacing:-.05em;max-width:560px;margin:10px 0}
+    .project-main-copy p{max-width:510px;color:rgba(255,255,255,.68);font-size:11px;line-height:1.75;margin:0}
+    .project-side{display:grid;grid-template-rows:1fr 1fr;gap:15px}
+    .project-small{position:relative;overflow:hidden;min-height:240px;border-radius:25px;background:#1a303e;color:white}
+    .project-small img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+    .project-small:hover img{transform:scale(1.06)}
+    .project-small::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,16,24,.83),transparent 75%)}
+    .project-small span{position:absolute;z-index:1;left:22px;bottom:20px;font-size:13px;font-weight:800}
+    .project-note{margin-top:18px;color:#8a989f;font-size:10px;line-height:1.6}
+
+    /* Why us strip */
+    .why{background:var(--blue);color:#fff;overflow:hidden}
+    .why::before{content:"GE";position:absolute;right:0;top:-130px;font-family:"Golos Display";font-size:440px;font-weight:700;letter-spacing:-.12em;color:rgba(255,255,255,.06);line-height:1}
+    .why-grid{position:relative;z-index:1;display:grid;grid-template-columns:.8fr 1.2fr;gap:9%;align-items:center}
+    .why h2{font-family:"Golos Display";font-size:clamp(40px,5vw,66px);line-height:.98;letter-spacing:-.07em;font-weight:600;margin:16px 0 0}
+    .why-copy>p{max-width:640px;color:rgba(255,255,255,.8);font-size:14px;line-height:1.9;margin:0}
+    .why-points{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:34px;padding-top:26px;border-top:1px solid rgba(255,255,255,.3)}
+    .why-points strong{display:block;font-family:"Golos Display";font-size:25px;letter-spacing:-.04em;color:var(--acid)}
+    .why-points span{display:block;margin-top:7px;color:rgba(255,255,255,.75);font-size:10px;line-height:1.5}
+
+    /* FAQ accordion */
+    .faq{background:#fff}
+    .faq-layout{display:grid;grid-template-columns:.78fr 1.22fr;gap:9%}
+    .faq-intro h2{font-family:"Golos Display";font-size:clamp(38px,4.4vw,58px);letter-spacing:-.065em;line-height:1;margin:18px 0}
+    .faq-intro p{color:var(--muted);font-size:13px;line-height:1.8;max-width:350px}
+    .faq-list{border-top:1px solid var(--line)}
+    .faq-item{border-bottom:1px solid var(--line)}
+    .faq-question{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;border:0;background:transparent;text-align:left;color:var(--ink);font-weight:800;font-size:14px}
+    .faq-question i{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);font-size:17px;transition:transform .3s,background .3s}
+    .faq-item.open .faq-question i{transform:rotate(45deg);background:var(--acid);border-color:var(--acid)}
+    .faq-answer{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}
+    .faq-item.open .faq-answer{grid-template-rows:1fr}
+    .faq-answer>div{overflow:hidden}.faq-answer p{max-width:650px;margin:0;padding:0 45px 22px 0;color:var(--muted);font-size:12px;line-height:1.8}
+
+    /* Contact */
+    .contact{background:var(--night);color:#fff;overflow:hidden}
+    .contact::before{content:"";position:absolute;right:-250px;top:-230px;width:700px;height:700px;border:1px solid rgba(102,197,232,.14);border-radius:50%;box-shadow:0 0 0 80px rgba(102,197,232,.025),0 0 0 160px rgba(102,197,232,.018)}
+    .contact-layout{position:relative;z-index:1;display:grid;grid-template-columns:.9fr 1.1fr;gap:8%;align-items:start}
+    .contact .eyebrow{color:var(--blue2)}
+    .contact h2{font-family:"Golos Display";font-size:clamp(42px,5.4vw,72px);line-height:.95;letter-spacing:-.07em;margin:18px 0 22px}
+    .contact h2 span{color:var(--blue2)}
+    .contact-copy>p{max-width:490px;color:#a9b8c0;font-size:13px;line-height:1.9}
+    .contact-points{display:grid;gap:13px;margin-top:30px;color:#dce4e8;font-size:11px;font-weight:700}
+    .contact-points span{display:flex;align-items:center;gap:11px}.contact-points i{width:7px;height:7px;border-radius:50%;background:var(--acid);box-shadow:0 0 12px rgba(216,243,106,.45)}
+    .lead-form{padding:31px;border-radius:25px;background:#fff;color:var(--ink);box-shadow:0 28px 90px rgba(0,0,0,.22)}
+    .lead-form h3{font-family:"Golos Display";font-size:26px;letter-spacing:-.04em;margin:0 0 7px}
+    .lead-form>p{margin:0 0 24px;color:var(--muted);font-size:11px}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+    .field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}
+    .field label{font-size:10px;color:#53636d;font-weight:800}
+    .field input,.field select,.field textarea{width:100%;border:1px solid #dfe6e9;border-radius:12px;padding:13px 14px;background:#f8faf9;color:var(--ink);font-size:12px;outline:none;transition:border .25s,box-shadow .25s,background .25s}
+    .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(38,139,192,.1)}
+    .field textarea{min-height:92px;resize:vertical}.field input[type=file]{font-size:10px}
+    .consent{display:flex;align-items:flex-start;gap:9px;margin-top:15px;color:#697982;font-size:9px;line-height:1.55}.consent input{margin-top:2px;accent-color:var(--blue)}
+    .form-actions{display:flex;align-items:center;gap:15px;margin-top:19px}.form-actions small{color:#88949a;font-size:9px;line-height:1.5}
+    .form-success{display:none;margin-top:14px;padding:13px 15px;border-radius:11px;background:#eef7dd;color:#385323;font-size:11px;line-height:1.6}
+
+    /* Footer */
+    .footer{background:#071018;color:#fff;padding:35px 0 23px}
+    .footer-main{display:flex;justify-content:space-between;align-items:center;gap:30px;padding-bottom:26px;border-bottom:1px solid rgba(255,255,255,.13)}
+    .footer-nav{display:flex;flex-wrap:wrap;gap:22px;color:#a7b7c0;font-size:10px;font-weight:700}.footer-nav a:hover{color:var(--acid)}
+    .footer-bottom{display:flex;justify-content:space-between;gap:25px;padding-top:19px;color:#657681;font-size:9px}
+
+    /* Modal */
+    .lightbox{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:25px;background:rgba(3,10,15,.88);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+    .lightbox.open{opacity:1;visibility:visible}
+    .lightbox-inner{width:min(100%,1080px);position:relative;transform:translateY(18px) scale(.98);transition:transform .45s var(--ease)}
+    .lightbox.open .lightbox-inner{transform:translateY(0) scale(1)}
+    .lightbox img{width:100%;max-height:78vh;object-fit:contain;border-radius:18px;background:#0b141c}
+    .lightbox-caption{display:flex;justify-content:space-between;gap:20px;color:#fff;padding:15px 3px 0;font-size:12px}
+    .lightbox-close{position:absolute;top:-16px;right:-16px;width:42px;height:42px;border:1px solid rgba(255,255,255,.25);border-radius:50%;background:rgba(7,18,27,.85);color:white;font-size:20px;z-index:2}
+
+    /* Scroll / reveal */
+    [data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+    [data-reveal].visible{opacity:1;transform:translateY(0)}
+    [data-reveal="left"]{transform:translateX(-26px)}[data-reveal="right"]{transform:translateX(26px)}
+    [data-reveal="left"].visible,[data-reveal="right"].visible{transform:translateX(0)}
+    .stagger>*{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+    .stagger.visible>*{opacity:1;transform:translateY(0)}
+    .stagger.visible>*:nth-child(2){transition-delay:.07s}.stagger.visible>*:nth-child(3){transition-delay:.14s}.stagger.visible>*:nth-child(4){transition-delay:.21s}.stagger.visible>*:nth-child(5){transition-delay:.28s}.stagger.visible>*:nth-child(6){transition-delay:.35s}
+    .float{animation:float 7s ease-in-out infinite}
+    @keyframes hero-drift{from{transform:scale(1.035) translate3d(0,0,0)}to{transform:scale(1.11) translate3d(-1.5%,1%,0)}}
+    @keyframes rise-in{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(216,243,106,.5)}70%{box-shadow:0 0 0 10px rgba(216,243,106,0)}100%{box-shadow:0 0 0 0 rgba(216,243,106,0)}}
+    @keyframes scrollline{0%,100%{transform:scaleY(.5);transform-origin:top;opacity:.45}50%{transform:scaleY(1);transform-origin:top;opacity:1}}
+    @keyframes marquee{to{transform:translateX(-50%)}}
+    @keyframes slow-spin{to{transform:rotate(369deg)}}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+    @keyframes card-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+    @media(max-width:1100px){.nav-links{gap:14px}.nav-links a:nth-child(3){display:none}.hero-inner{grid-template-columns:1fr 230px;gap:30px}.services-grid{grid-template-columns:repeat(2,1fr)}.equip-grid{grid-template-columns:repeat(2,1fr)}.cycle-stage{gap:30px}.why-points{gap:12px}}
+    @media(max-width:760px){
+      .container{width:min(var(--max),calc(100% - 38px))}.section{padding:82px 0}.section-head{display:block;margin-bottom:32px}.section-head p{margin-top:18px}.section-title{font-size:clamp(37px,10vw,54px)}
+      .site-header{top:8px}.nav-shell{height:64px;padding:0 11px 0 13px;border-radius:16px}.brand{min-width:auto;gap:9px}.brand-mark{width:36px;height:36px}.brand-name{font-size:12px}.brand-name small{font-size:7px}.nav-cta{display:none}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:73px;left:0;right:0;padding:12px;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:rgba(7,18,27,.97);backdrop-filter:blur(15px);box-shadow:0 18px 44px rgba(0,0,0,.25);flex-direction:column;align-items:stretch;gap:0}.nav-links.open{display:flex}.nav-links a,.nav-links a:nth-child(3){display:block;padding:13px 10px;border-bottom:1px solid rgba(255,255,255,.08)}.nav-links a:last-child{border:0}
+      .hero{height:auto;min-height:850px;max-height:1000px;align-items:stretch}.hero-media video{object-position:58% center}.hero-shade{background:linear-gradient(90deg,rgba(5,15,23,.93),rgba(5,15,23,.48)),linear-gradient(0deg,rgba(5,15,23,.94),transparent 58%)}.hero-inner{display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:30px;padding-top:110px;padding-bottom:145px}.hero h1{font-size:clamp(52px,13vw,74px);margin:23px 0 20px}.hero-lead{font-size:14px}.hero-actions{margin-top:25px}.btn{padding:14px 17px;font-size:11px}.hero-side{align-self:flex-start;width:100%;display:flex;align-items:center;gap:16px;margin:0;padding:15px 17px}.hero-side strong{font-size:43px;margin:0}.hero-side small{font-size:8px}.hero-side p{margin-top:3px;font-size:9px}.hero-meta{gap:13px;margin-top:28px;font-size:8px}.hero-bottom .container{gap:12px;overflow-x:auto}.hero-bottom span{padding:14px 0;font-size:8px}.hero-bottom span::after{margin-left:14px}.scroll-cue{display:none}
+      .stats-band{padding:27px 0}.stats-grid{grid-template-columns:1fr 1fr;gap:18px 0}.stat-main{grid-column:1/-1;padding-bottom:16px;border-bottom:1px solid var(--line)}.stat-main strong{font-size:51px}.stat{padding:4px 13px}.stat:nth-child(2){border:0;padding-left:0}
+      .intro-layout{grid-template-columns:1fr;gap:32px}.intro-copy h2{font-size:43px}.intro-list{gap:12px}.intro-list span{font-size:10px}.intro-collage{grid-template-rows:190px 145px;gap:8px;margin-right:8px}.intro-stamp{width:85px;height:85px;font-size:8px;right:-9px;top:-18px}
+      .services-grid{grid-template-columns:1fr 1fr;gap:9px}.service-card{min-height:285px;border-radius:17px}.service-card-content{padding:16px}.service-bottom h3{font-size:19px}.service-bottom p{font-size:9px}.service-icon{width:34px;height:34px}.service-arrow{width:32px;height:32px;right:14px;bottom:14px}
+      .cycle-stage{grid-template-columns:1fr;gap:18px}.cycle-tabs{grid-template-columns:1fr 1fr;gap:6px}.cycle-tab{padding:12px 10px;grid-template-columns:24px 1fr 13px;gap:6px;border-radius:12px}.cycle-tab b{font-size:9px}.cycle-tab span{font-size:10px}.cycle-tab i{font-size:12px}.cycle-detail{min-height:370px;border-radius:20px}.cycle-detail-content{left:20px;right:20px;bottom:22px}.cycle-detail-content h3{font-size:31px}.cycle-bottom{display:block;line-height:1.8}
+      .equip-grid{grid-template-columns:1fr 1fr;gap:9px}.equip-card{min-height:280px;border-radius:16px}.equip-image{height:128px}.equip-body{padding:13px}.equip-body h3{font-size:13px}.equip-body p{font-size:9px}.equip-foot{display:block;padding:17px}.equip-foot .btn{margin-top:13px}
+      .industry-grid{grid-template-columns:1fr 1fr;grid-template-rows:190px 165px 165px;gap:9px}.industry-card:first-child{grid-column:1/-1;grid-row:auto}.industry-copy{left:14px;right:14px;bottom:14px}.industry-copy h3{font-size:18px}.industry-card:first-child .industry-copy h3{font-size:25px}
+      .project-feature{grid-template-columns:1fr;gap:9px}.project-main{min-height:390px;border-radius:19px}.project-main-copy{left:19px;right:19px;bottom:20px}.project-main-copy h3{font-size:27px}.project-small{min-height:180px;border-radius:19px}.project-side{grid-template-columns:1fr 1fr;grid-template-rows:1fr}.project-small span{left:14px;bottom:14px;font-size:10px}
+      .why-grid{grid-template-columns:1fr;gap:25px}.why-points{grid-template-columns:1fr 1fr;gap:16px}.why-points strong{font-size:22px}
+      .faq-layout{grid-template-columns:1fr;gap:23px}.faq-question{font-size:12px;padding:18px 0}.faq-answer p{font-size:11px}
+      .contact-layout{grid-template-columns:1fr;gap:30px}.contact h2{font-size:49px}.lead-form{padding:21px;border-radius:19px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.form-actions{display:block}.form-actions small{display:block;margin-top:10px}
+      .footer-main,.footer-bottom{display:flex;flex-direction:column;align-items:flex-start}.footer-nav{gap:12px 18px}
+    }
+    @media(max-width:390px){.services-grid{grid-template-columns:1fr}.service-card{min-height:260px}.hero h1{font-size:48px}.industry-grid{grid-template-rows:180px 150px 150px}.equip-image{height:112px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}[data-reveal]{opacity:1;transform:none}.hero-media video{display:none}.hero-spot{display:none}}
+
+    /* Restrained palette refinements */
+    .ticker{background:#d8d4ca;color:#30393b}
+    .ticker-item::after{color:#7d8988}
+    .why{background:#718184}
+    .scroll-progress{background:#b4aa98;box-shadow:0 0 10px rgba(180,170,152,.35)}
+    .hero-kicker,.hero-side strong{color:#d1c9b9}
+    .live-dot{background:#c9c0af;box-shadow:0 0 0 0 rgba(201,192,175,.45)}
+    .hero-meta span::before{background:#b9c3be}
+    .hero-bottom span::after{color:#b7ad9c}
+    .footer-nav a:hover{color:#d0c8b9}
+    .contact .eyebrow,.contact h2 span{color:#b9c4bf}
+    .contact-points i{background:#b7c1bc;box-shadow:0 0 10px rgba(183,193,188,.35)}
+    .btn-primary{background:#c8c0b1;color:#252e31;box-shadow:0 10px 24px rgba(75,77,69,.10)}
+    .btn-primary:hover{background:#d5cebf;box-shadow:0 15px 32px rgba(75,77,69,.16)}
+    .btn-dark{background:#29363a;color:#fff}.btn-dark:hover{background:#3a484b}
+    .filter-btn:hover,.filter-btn.active{background:#303b3f;color:#fff;border-color:#303b3f}
+    .equipment{background:#efeee9}
+    .shop-head-side{max-width:480px}
+    .shop-head-side p{margin:0 0 14px;color:var(--muted);font-size:13px;line-height:1.85}
+    .text-link{display:inline-flex;align-items:center;gap:12px;border-bottom:1px solid #aeb6b2;padding-bottom:5px;font-size:11px;font-weight:800;color:#47575a;transition:gap .25s,color .25s}
+    .text-link:hover{gap:18px;color:#182326}
+    .shop-toolbar{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:20px}
+    .shop-toolbar .filter-row{margin:0}
+    .shop-note{flex:none;color:#899294;font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+    .product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+    .product-card{position:relative;display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid rgba(38,50,55,.075);border-radius:18px;overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s,border-color .35s;animation:card-in .5s both}
+    .product-card:hover{transform:translateY(-5px);box-shadow:0 18px 42px rgba(37,47,50,.09);border-color:rgba(113,132,135,.28)}
+    .product-card[hidden]{display:none}
+    .product-photo{height:180px;position:relative;overflow:hidden;background:#e6e8e4}
+    .product-photo img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease),filter .5s}
+    .product-card:hover .product-photo img{transform:scale(1.055);filter:saturate(.88)}
+    .product-tag{position:absolute;top:12px;left:12px;padding:7px 10px;border:1px solid rgba(255,255,255,.55);border-radius:99px;background:rgba(246,246,242,.85);backdrop-filter:blur(8px);color:#4b595c;font-size:8px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+    .product-info{display:flex;flex:1;flex-direction:column;padding:17px 17px 15px}
+    .product-brand{color:#8a9693;font-size:9px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+    .product-info h3{margin:8px 0;color:#293539;font-size:15px;line-height:1.35;letter-spacing:-.025em}
+    .product-info p{margin:0;color:#7a8586;font-size:10px;line-height:1.7}
+    .product-bottom{margin-top:auto;padding-top:17px}
+    .product-price{display:block;color:#697675;font-size:10px;font-weight:800;margin-bottom:12px}
+    .product-actions{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+    .add-cart{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 12px;border:0;border-radius:10px;background:#303b3f;color:#fff;font-size:10px;font-weight:800;transition:background .25s,transform .25s}
+    .add-cart:hover{background:#58686a;transform:translateY(-2px)}
+    .product-source{display:grid;place-items:center;width:39px;height:39px;border:1px solid #dfe3df;border-radius:10px;color:#59676a;font-size:16px;transition:background .25s,border .25s}
+    .product-source:hover{background:#f0f1ed;border-color:#b9c2bd}
+    .shop-bottom{display:flex;align-items:center;justify-content:space-between;gap:25px;margin-top:27px;padding:22px 24px;border:1px solid rgba(38,50,55,.1);border-radius:18px;background:rgba(255,255,255,.72)}
+    .shop-bottom strong{display:block;color:#2f3c3f;font-size:13px}.shop-bottom span{display:block;margin-top:5px;color:#7d8889;font-size:10px}
+    .shop-bottom-actions{display:flex;gap:9px;flex-wrap:wrap}
+    .btn-outline-dark{border:1px solid #cbd1cb;background:transparent;color:#344144}.btn-outline-dark:hover{background:#e8e9e3;border-color:#aab5af}
+    .shop-disclaimer{margin:16px 0 0;color:#919a97;font-size:9px;line-height:1.6}
+    .cart-trigger{position:relative;display:inline-flex;align-items:center;gap:9px;padding:10px 13px;border:1px solid rgba(255,255,255,.26);border-radius:999px;background:rgba(255,255,255,.08);color:#fff;font-size:10px;font-weight:800;transition:background .25s,border .25s}
+    .cart-trigger:hover{background:rgba(255,255,255,.17);border-color:rgba(255,255,255,.5)}
+    .cart-bag{font-size:18px;line-height:.8;transform:rotate(180deg)}
+    .cart-count{display:grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:#c8c0b1;color:#293337;font-size:9px}
+    .cart-trigger.bump{animation:cart-bump .38s ease}
+    @keyframes cart-bump{35%{transform:scale(1.08)}70%{transform:scale(.97)}}
+    .cart-overlay{position:fixed;inset:0;z-index:140;display:grid;grid-template-columns:1fr min(560px,100%);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+    .cart-overlay.open{opacity:1;visibility:visible}
+    .cart-backdrop{background:rgba(16,24,27,.56);backdrop-filter:blur(5px)}
+    .cart-drawer{height:100%;overflow:auto;background:#f7f6f2;color:#293539;padding:30px 30px 24px;transform:translateX(35px);transition:transform .4s var(--ease);box-shadow:-20px 0 70px rgba(0,0,0,.15)}
+    .cart-overlay.open .cart-drawer{transform:translateX(0)}
+    .cart-drawer-head{display:flex;justify-content:space-between;gap:18px;padding-bottom:22px;border-bottom:1px solid #dfe2dc}
+    .cart-drawer-head .eyebrow{font-size:9px;color:#7b8985}
+    .cart-drawer-head h2{margin:9px 0 5px;font-family:'Golos Display';font-size:35px;line-height:1;letter-spacing:-.06em}
+    .cart-drawer-head p{margin:0;color:#818c89;font-size:11px}
+    .cart-close{flex:none;width:40px;height:40px;border:1px solid #d8ded8;border-radius:50%;background:transparent;color:#526063;font-size:23px;transition:transform .25s,background .25s}
+    .cart-close:hover{transform:rotate(90deg);background:#eceee9}
+    .cart-items{padding:18px 0 8px}
+    .cart-empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:48px 15px;color:#7a8784}
+    .cart-empty>span{display:grid;place-items:center;width:58px;height:58px;border-radius:18px;background:#e9ebe5;color:#687877;font-size:29px;margin-bottom:16px}
+    .cart-empty strong{color:#374448;font-size:15px}.cart-empty p{max-width:260px;font-size:11px;line-height:1.7;margin:8px 0 18px}
+    .cart-row{display:grid;grid-template-columns:72px 1fr auto;align-items:center;gap:13px;padding:13px 0;border-bottom:1px solid #e3e5e0}
+    .cart-row img{width:72px;height:68px;object-fit:cover;border-radius:10px;background:#e3e7e2}
+    .cart-row-name{font-size:11px;font-weight:800;line-height:1.45;color:#344144}.cart-row-meta{margin-top:5px;color:#87918e;font-size:9px}
+    .qty-control{display:flex;align-items:center;gap:8px;margin-top:8px}.qty-control button{width:23px;height:23px;border:1px solid #d5dcd5;border-radius:50%;background:#fff;color:#425254;font-size:14px;line-height:1}.qty-control span{min-width:13px;text-align:center;font-size:10px;font-weight:800}
+    .cart-remove{border:0;background:transparent;color:#9a8178;font-size:17px;padding:6px}
+    .cart-drawer-bottom{padding-top:16px;border-top:1px solid #dfe2dc}
+    .cart-summary{display:flex;justify-content:space-between;padding:0 0 16px;color:#75827f;font-size:11px}.cart-summary strong{color:#344144}
+    .cart-form-title{font-size:13px;font-weight:800;color:#344144;margin-bottom:13px}
+    .cart-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+    .cart-form-grid label{display:flex;flex-direction:column;gap:6px;color:#687572;font-size:9px;font-weight:800}
+    .cart-form-grid input,.cart-form-grid textarea{width:100%;padding:11px 12px;border:1px solid #d9dfd9;border-radius:10px;background:#fff;color:#2d3a3e;font:inherit;font-size:11px;outline:none;transition:border .2s,box-shadow .2s}
+    .cart-form-grid input:focus,.cart-form-grid textarea:focus{border-color:#879a95;box-shadow:0 0 0 3px rgba(113,132,135,.12)}
+    .cart-full{grid-column:1/-1}.cart-form-grid textarea{resize:vertical;min-height:68px}
+    .cart-consent{display:flex;align-items:flex-start;gap:8px;margin:12px 0;color:#818c89;font-size:9px;line-height:1.5}.cart-consent input{margin-top:2px;accent-color:#788985}
+    .cart-submit{width:100%;border:0}.cart-form-note{margin:10px 0 0;color:#8b9692;font-size:9px;line-height:1.5;text-align:center}
+    .cart-status{padding:13px 14px;border-radius:11px;margin:13px 0;font-size:11px;line-height:1.6;background:#e9eee8;color:#52665e}
+    .cart-status.error{background:#f3e8e4;color:#8b5145}
+    @media(max-width:1100px){.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.shop-toolbar{display:block}.shop-note{display:block;margin-top:13px}}
+    @media(max-width:760px){.nav-right{gap:8px}.cart-trigger{padding:8px 10px;gap:6px}.cart-trigger-label{display:none}.cart-count{min-width:18px;height:18px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.product-photo{height:132px}.product-info{padding:13px 12px}.product-info h3{font-size:12px}.product-info p{font-size:9px}.product-bottom{padding-top:13px}.product-actions{grid-template-columns:1fr 34px}.product-source{width:34px;height:36px}.add-cart{padding:10px 7px;font-size:9px}.shop-bottom{display:block;padding:18px}.shop-bottom-actions{margin-top:15px}.shop-bottom-actions .btn{flex:1}.cart-overlay{grid-template-columns:0 1fr}.cart-drawer{padding:23px 18px}.cart-drawer-head h2{font-size:30px}.cart-row{grid-template-columns:58px 1fr auto;gap:9px}.cart-row img{width:58px;height:58px}.cart-form-grid{grid-template-columns:1fr}.cart-full{grid-column:auto}}
+    @media(prefers-reduced-motion:reduce){.cart-trigger.bump{animation:none}}
+
+
+
+    /* V4 visual refresh: contemporary type, calmer surfaces and richer technical graphics */
+    :root{
+      --night:#182326;--night2:#263438;--night3:#3d4b4c;--ink:#1f2c2e;
+      --muted:#77827e;--blue:#71827b;--blue2:#c0c9c1;--acid:#d8d1c2;
+      --paper:#f5f5f1;--white:#fff;--line:rgba(31,44,46,.12);
+      --radius:28px;--max:1360px;--ease:cubic-bezier(.19,.74,.24,1);
+      --shadow:0 24px 80px rgba(15,29,30,.12);
+    }
+    html{scroll-padding-top:104px}
+    body{font-family:'Onest',Arial,sans-serif;font-size:15px;letter-spacing:-.012em;background:var(--paper)}
+    .display,.section-title,.intro-copy h2,.hero h1,.hero-side strong,.stat-main strong,
+    .service-bottom h3,.cycle-tab b,.cycle-detail-content h3,.industry-copy h3,.project-main-copy h3,
+    .contact h2,.lead-form h3,.faq-intro h2,.why-grid h2,.cart-drawer-head h2{
+      font-family:'Golos Display','Onest',Arial,sans-serif;letter-spacing:-.045em
+    }
+    .section{padding:138px 0}
+    .container{width:min(var(--max),calc(100% - 76px))}
+    .eyebrow{font-size:10px;letter-spacing:.16em;color:#778780}
+    .eyebrow::before{width:34px;height:1px}
+    .section-title{font-size:clamp(42px,5.25vw,74px);font-weight:600;line-height:1.02;letter-spacing:-.05em}
+    .section-head{margin-bottom:62px}
+    .section-head p{font-size:14px;line-height:1.9;color:#7a8581}
+    .btn{border-radius:13px;padding:16px 21px;font-size:12px;letter-spacing:0;box-shadow:none}
+    .btn-primary{background:var(--acid);color:#273235;box-shadow:0 9px 24px rgba(33,47,45,.11)}
+    .btn-primary:hover{background:#e5dfd1;box-shadow:0 14px 30px rgba(33,47,45,.14)}
+    .btn-ghost{border-radius:13px;background:rgba(255,255,255,.055)}
+    .btn-dark{background:#263638}
+    .scroll-progress{height:2px;background:#d8d1c2;box-shadow:none}
+
+    /* Header */
+    .site-header{top:14px}
+    .nav-shell{height:76px;padding:0 20px 0 24px;border-radius:17px;background:rgba(24,35,38,.68);border-color:rgba(255,255,255,.22);box-shadow:0 15px 48px rgba(5,14,16,.12)}
+    .site-header.scrolled .nav-shell{height:66px;background:rgba(24,35,38,.95);border-color:rgba(255,255,255,.1)}
+    .brand-mark{border-radius:10px;border-color:rgba(216,209,194,.58);color:#e1dbcf;background:rgba(216,209,194,.08);font-family:'Golos Display';font-size:14px}
+    .brand-name{font-family:'Golos Display','Onest',sans-serif;font-size:15px;letter-spacing:.065em}
+    .brand-name small{letter-spacing:.14em;color:#b1bbb5}
+    .nav-links{gap:clamp(14px,1.8vw,25px);font-size:11px}
+    .nav-links a::after{background:var(--acid)}
+    .cart-trigger{border-radius:12px;border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.075)}
+
+    /* Hero blueprint and layered composition */
+    .hero{min-height:820px;height:min(960px,100svh);background:#172326}
+    .hero-media video{opacity:.61;filter:saturate(.76) contrast(1.05);transform:scale(1.045);animation:hero-drift 28s ease-in-out infinite alternate}
+    .hero-shade{background:linear-gradient(90deg,rgba(13,25,27,.94) 0%,rgba(13,25,27,.73) 45%,rgba(13,25,27,.22) 100%),linear-gradient(0deg,rgba(13,25,27,.88),transparent 52%)}
+    .hero-blueprint{position:absolute;z-index:1;right:-3%;top:9%;width:min(59vw,790px);height:78%;opacity:.25;pointer-events:none;mask-image:linear-gradient(90deg,transparent 0%,#000 26%,#000 75%,transparent 100%);animation:blueprint-in 1.8s .4s both}
+    .hero-blueprint svg{width:100%;height:100%;overflow:visible}
+    .hero-blueprint svg path,.hero-blueprint svg rect,.hero-blueprint svg circle{vector-effect:non-scaling-stroke}
+    .hero-spot{width:520px;height:520px;background:radial-gradient(circle,rgba(176,189,179,.12),transparent 69%)}
+    .hero-inner{grid-template-columns:minmax(0,1fr) 242px;gap:6.5%;padding-top:120px;padding-bottom:130px}
+    .hero-kicker{color:#d8d1c2;font-size:10px;letter-spacing:.17em}
+    .live-dot{background:#d8d1c2;box-shadow:0 0 0 0 rgba(216,209,194,.42);animation:pulse-neutral 2.4s infinite}
+    .hero h1{max-width:980px;font-size:clamp(58px,7vw,108px);line-height:.96;font-weight:600;letter-spacing:-.058em}
+    .hero h1 span{color:#c1cbc3}
+    .hero-lead{font-size:clamp(15px,1.3vw,18px);line-height:1.85;max-width:690px;color:rgba(255,255,255,.76)}
+    .hero-side{border-radius:18px;border-color:rgba(220,226,218,.22);background:rgba(19,34,35,.54);box-shadow:0 22px 65px rgba(0,0,0,.12)}
+    .hero-side strong{color:#d8d1c2;font-size:74px}
+    .hero-side small{letter-spacing:.14em}
+    .hero-bottom{background:rgba(13,25,27,.45);border-top-color:rgba(255,255,255,.15)}
+    .hero-bottom span::after{color:#d8d1c2}
+    .scroll-cue i{background:linear-gradient(#d8d1c2,transparent)}
+    .ticker{background:#e8e7df;color:#33403d;padding:15px 0}
+    .ticker-item{font-family:'Golos Display';font-size:12px;letter-spacing:.12em}
+    .ticker-item::after{content:'◇';color:#85928a;font-size:16px}
+
+    /* Stats and editorial intro */
+    .stats-band{background:#fff;padding:44px 0;border-bottom:1px solid rgba(31,44,46,.055)}
+    .stat-main strong{color:#6e8078;font-size:62px}
+    .stat-main span{font-size:12px;line-height:1.5}
+    .stat{padding:9px 27px}
+    .stat strong{font-family:'Golos Display';font-size:14px;font-weight:600}
+    .stat span{font-size:10px;line-height:1.6}
+    .intro{background:linear-gradient(180deg,#f5f5f1,#f0f1ec)}
+    .intro-copy h2{font-size:clamp(44px,5.3vw,72px);line-height:1.02;font-weight:600}
+    .intro-copy h2 em{color:#71827b}
+    .intro-copy p{font-size:14px;line-height:1.95;color:#74817b}
+    .check{background:#e3e7df;color:#687b72;border:1px solid rgba(104,123,114,.12)}
+    .intro-collage{grid-template-rows:250px 205px;gap:13px}
+    .photo-tile{border-radius:20px;box-shadow:0 18px 48px rgba(28,42,38,.08)}
+    .photo-tile img{filter:saturate(.82) contrast(1.02)}
+    .photo-tile:hover img{filter:saturate(1.04)}
+    .intro-stamp{background:#ded9cc;color:#33413c;box-shadow:0 20px 48px rgba(28,42,38,.15);font-family:'Golos Display';animation:slow-spin 38s linear infinite}
+    .intro-schematic{position:absolute;z-index:5;right:-25px;bottom:15px;width:230px;padding:12px 15px 10px;border:1px solid rgba(222,229,222,.2);border-radius:15px;background:rgba(31,46,46,.92);color:#e5e9e1;box-shadow:0 18px 42px rgba(18,30,30,.24);backdrop-filter:blur(16px);animation:float-soft 7s ease-in-out infinite}
+    .intro-schematic svg{display:block;width:100%;height:auto;margin:2px 0}
+    .schematic-caption,.schematic-footer{display:block;color:#aab8ad;font-size:8px;font-weight:800;letter-spacing:.15em}
+    .schematic-footer{font-size:7px;letter-spacing:.12em;color:#c5cfc4}
+
+    /* Services with a stronger graphic language */
+    .services{background:#fff}
+    .services-grid{gap:17px}
+    .service-card{min-height:360px;border-radius:19px;background:#263638;border:1px solid rgba(29,48,46,.06);box-shadow:0 12px 32px rgba(25,40,38,.06)}
+    .service-card img{opacity:.46;filter:saturate(.73);transform:scale(1.001)}
+    .service-card:hover img{opacity:.7;filter:saturate(.94)}
+    .service-card::after{background:linear-gradient(180deg,rgba(20,33,34,.04) 0%,rgba(20,33,34,.4) 35%,rgba(20,33,34,.93) 100%)}
+    .service-card-content{padding:25px}
+    .service-no{font-size:9px;letter-spacing:.18em;color:rgba(255,255,255,.72)}
+    .service-icon{width:46px;height:46px;border-radius:14px;border:1px solid rgba(226,232,224,.45);background:rgba(229,234,225,.09);color:#e1dacd;font-size:0}
+    .service-icon svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;fill:none;transition:transform .35s}
+    .service-card:hover .service-icon{background:#d8d1c2;color:#253235;transform:translateY(-2px) rotate(0)}
+    .service-card:hover .service-icon svg{transform:scale(1.08)}
+    .service-bottom small{color:#d8d1c2;letter-spacing:.15em}
+    .service-bottom h3{font-size:28px;line-height:1.1;letter-spacing:-.04em}
+    .service-bottom p{font-size:12px;line-height:1.75;color:rgba(255,255,255,.76)}
+    .service-arrow{width:42px;height:42px;border-radius:13px;background:#d8d1c2;color:#273235}
+
+    /* Cycle graphic */
+    .cycle{background:#182326}
+    .cycle::before{border-color:rgba(201,211,202,.13);box-shadow:0 0 0 80px rgba(201,211,202,.02),0 0 0 160px rgba(201,211,202,.015),0 0 0 240px rgba(201,211,202,.01)}
+    .cycle-blueprint{position:absolute;right:-2%;top:13%;width:min(58vw,740px);height:72%;opacity:.15;pointer-events:none;animation:blueprint-drift 24s ease-in-out infinite alternate}
+    .cycle-blueprint svg{width:100%;height:100%}
+    .cycle .eyebrow{color:#c5cec5}
+    .cycle-tab{border-radius:13px;grid-template-columns:42px 1fr 22px;padding:17px 18px}
+    .cycle-tab[aria-selected="true"]{background:rgba(222,227,218,.09);border-color:rgba(216,209,194,.31);box-shadow:inset 3px 0 #d8d1c2}
+    .cycle-tab b{color:#d1d9d0;font-size:13px}
+    .cycle-tab span{font-size:13px}
+    .cycle-tab[aria-selected="true"] i{color:#d8d1c2}
+    .cycle-detail{border-radius:21px;border:1px solid rgba(255,255,255,.12);box-shadow:0 24px 65px rgba(0,0,0,.18)}
+    .cycle-detail img{filter:saturate(.78)}
+    .cycle-detail::after{background:linear-gradient(90deg,rgba(13,27,28,.91),rgba(13,27,28,.18)),linear-gradient(0deg,rgba(13,27,28,.72),transparent 66%)}
+    .cycle-detail-content small{color:#d8d1c2}
+    .cycle-detail-content h3{font-size:clamp(30px,3.2vw,46px)}
+    .cycle-detail-cta{border-bottom-color:#d8d1c2}
+
+    /* Shop and product graphic treatments */
+    .equipment{background:#eeefea}
+    .shop-head-side p{font-size:13px;line-height:1.9;color:#717d77}
+    .filter-btn{border-radius:10px;padding:11px 15px;background:rgba(255,255,255,.45);border-color:rgba(47,64,59,.14);color:#6c7972}
+    .filter-btn:hover,.filter-btn.active{background:#263638;color:#fff;border-color:#263638;box-shadow:0 8px 18px rgba(25,40,38,.12)}
+    .equip-grid{gap:16px}
+    .equip-card{border:1px solid rgba(35,51,47,.075);border-radius:18px;box-shadow:0 8px 24px rgba(25,40,38,.04);background:#fff;min-height:320px}
+    .equip-card:hover{box-shadow:0 20px 46px rgba(25,40,38,.12)}
+    .equip-image{height:180px;background:#e4e8e1}
+    .equip-image img{filter:saturate(.82)}
+    .equip-image::before{content:'';position:absolute;z-index:1;inset:10px;border:1px solid rgba(255,255,255,.3);border-radius:11px;pointer-events:none;opacity:.8}
+    .equip-image::after{background:linear-gradient(135deg,rgba(222,227,217,.16),transparent 50%),linear-gradient(0deg,rgba(24,38,37,.22),transparent 65%)}
+    .product-tag{background:rgba(35,52,49,.86);color:#e6e8df;border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(10px)}
+    .equip-body{padding:19px 19px 21px}
+    .equip-body small{color:#7b8b80}
+    .equip-body h3{font-family:'Golos Display';font-size:16px;line-height:1.35;letter-spacing:-.02em}
+    .equip-body p{font-size:11px;line-height:1.7}
+    .equip-cta{color:#687c72}
+    .equip-foot{border:1px solid rgba(35,51,47,.07);border-radius:16px;background:rgba(255,255,255,.8)}
+    .shop-note,.shop-disclaimer{color:#7d8881}
+
+    /* Industries, projects, FAQ, contact */
+    .industries{background:#fff}
+    .industry-grid{gap:15px}
+    .industry-card{border-radius:19px;background:#29393a}
+    .industry-card img{filter:saturate(.78)}
+    .industry-card:hover img{filter:saturate(.96)}
+    .industry-copy small{color:#e1dacc}
+    .industry-copy h3{font-size:24px;line-height:1.14;letter-spacing:-.035em}
+    .projects{background:#f5f5f1}
+    .project-feature{gap:15px}
+    .project-main,.project-small{border-radius:20px;box-shadow:0 14px 38px rgba(25,40,38,.08)}
+    .project-main img,.project-small img{filter:saturate(.82)}
+    .project-main:hover img,.project-small:hover img{filter:saturate(1)}
+    .project-main-copy h3{font-size:clamp(30px,3.7vw,48px);line-height:1.05}
+    .why{background:#e6e7df;color:#263437}
+    .why-grid h2{font-size:clamp(38px,4.8vw,64px);line-height:1.03;letter-spacing:-.05em}
+    .why-copy>p{color:#66736c;font-size:14px;line-height:1.9}
+    .why-points strong{font-family:'Golos Display';color:#65786d}
+    .faq{background:#fff}
+    .faq-intro h2{font-size:clamp(40px,4.7vw,64px);line-height:1.03}
+    .faq-question{font-family:'Onest';font-size:14px;letter-spacing:-.01em}
+    .faq-question i{border-radius:10px}
+    .faq-item.open .faq-question i{background:#e2ded3;border-color:#e2ded3}
+    .contact{background:#1b292b}
+    .contact::before{border-color:rgba(218,224,214,.12);box-shadow:0 0 0 80px rgba(218,224,214,.02),0 0 0 160px rgba(218,224,214,.014)}
+    .contact .eyebrow{color:#d6d4c9}
+    .contact h2{font-size:clamp(43px,5.5vw,76px)}
+    .contact h2 span{color:#c2ccc3}
+    .contact-points i{background:#d8d1c2;box-shadow:none}
+    .lead-form{border-radius:20px;padding:34px;box-shadow:0 28px 80px rgba(0,0,0,.2)}
+    .lead-form h3{font-size:29px}
+    .field input,.field select,.field textarea{border-radius:11px;background:#f5f6f2;border-color:#e1e5de;font-family:'Onest';font-size:12px}
+    .field input:focus,.field select:focus,.field textarea:focus{border-color:#819087;box-shadow:0 0 0 4px rgba(129,144,135,.13)}
+    .footer{background:#121d1f}
+    .footer-nav a:hover{color:#d8d1c2}
+
+    /* Section numbering and small technical flourishes */
+    .section-head-mark{position:relative}
+    .section-head-mark::after{content:attr(data-mark);position:absolute;right:0;top:-30px;color:rgba(95,112,103,.42);font-size:9px;font-weight:800;letter-spacing:.18em}
+    .services .section-head-mark::after,.industries .section-head-mark::after,.projects .section-head-mark::after{color:#a5aea6}
+    .cycle .section-head-mark::after{color:rgba(207,215,205,.38)}
+    .shop .section-head-mark::after{color:#98a399}
+    .section-head-mark::before{content:'';position:absolute;right:0;top:3px;width:90px;height:1px;background:linear-gradient(90deg,transparent,rgba(115,132,121,.32))}
+    .section-head-mark::before{display:none}
+    .photo-tile::before{content:'';position:absolute;z-index:1;inset:12px;border:1px solid rgba(255,255,255,.23);border-radius:13px;pointer-events:none;opacity:.8;transition:inset .5s var(--ease),opacity .4s}
+    .photo-tile:hover::before{inset:8px;opacity:1}
+    .industry-card::before{content:'';position:absolute;z-index:1;inset:12px;border:1px solid rgba(255,255,255,.18);border-radius:13px;pointer-events:none;opacity:.75}
+    .project-main::after,.project-small::after{content:'VIEW / DETAILS';position:absolute;z-index:3;top:18px;right:18px;padding:8px 10px;border:1px solid rgba(255,255,255,.35);border-radius:8px;background:rgba(23,36,37,.36);backdrop-filter:blur(8px);color:rgba(255,255,255,.88);font-size:7px;font-weight:800;letter-spacing:.15em;pointer-events:none}
+    .project-small::after{content:'OPEN / VIEW';font-size:6px;top:13px;right:13px}
+    .section-title{position:relative}
+    .section-title::selection,.hero h1::selection{background:#d8d1c2;color:#263638}
+
+    /* Cart / inputs follow the refreshed design system */
+    .cart-trigger{font-family:'Onest';border-radius:11px}
+    .cart-drawer{font-family:'Onest'}
+    .cart-drawer-head h2{font-size:34px;letter-spacing:-.04em}
+    .cart-empty>span{border-radius:15px;background:#e7e8e1;color:#74847a}
+    .add-cart{border-radius:10px;background:#293a3a;color:#fff;font-family:'Onest';transition:transform .3s var(--ease),background .3s,box-shadow .3s}
+    .add-cart:hover{background:#51675d;box-shadow:0 8px 18px rgba(31,49,43,.14);transform:translateY(-2px)}
+    .product-source{border-radius:10px}
+    .cart-form-grid input,.cart-form-grid textarea{border-radius:10px;font-family:'Onest'}
+    .cart-consent input{accent-color:#73847a}
+
+    @keyframes pulse-neutral{0%{box-shadow:0 0 0 0 rgba(216,209,194,.42)}70%{box-shadow:0 0 0 10px rgba(216,209,194,0)}100%{box-shadow:0 0 0 0 rgba(216,209,194,0)}}
+    @keyframes blueprint-in{from{opacity:0;transform:translateX(40px)}to{opacity:.25;transform:translateX(0)}}
+    @keyframes blueprint-drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-18px,12px,0)}}
+    @keyframes float-soft{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+    @media(max-width:1100px){
+      .container{width:min(var(--max),calc(100% - 54px))}
+      .hero-blueprint{right:-14%;width:67vw;opacity:.18}
+      .intro-schematic{right:-8px;width:205px}
+      .section-head-mark::after{top:-23px}
+    }
+    @media(max-width:760px){
+      .container{width:min(var(--max),calc(100% - 38px))}
+      .section{padding:88px 0}
+      .hero{min-height:850px}
+      .hero-blueprint{right:-42%;top:16%;width:112vw;height:57%;opacity:.17}
+      .hero h1{font-size:clamp(51px,12.7vw,76px);letter-spacing:-.052em}
+      .hero-side{border-radius:14px}
+      .intro-schematic{width:170px;right:-5px;bottom:7px;padding:9px 11px}
+      .schematic-caption,.schematic-footer{font-size:6px}
+      .intro-collage{grid-template-rows:195px 150px}
+      .service-card{min-height:292px;border-radius:16px}
+      .service-card-content{padding:16px}
+      .service-bottom h3{font-size:20px}
+      .service-bottom p{font-size:9px}
+      .service-icon{width:35px;height:35px;border-radius:11px}
+      .service-icon svg{width:18px;height:18px}
+      .cycle-blueprint{right:-42%;top:30%;width:120vw;height:56%;opacity:.11}
+      .section-head-mark::after{top:-19px;font-size:7px}
+      .section-head-mark::before{display:none}
+      .project-main::after,.project-small::after{display:none}
+    }
+    @media(prefers-reduced-motion:reduce){.hero-blueprint,.cycle-blueprint,.intro-schematic{animation:none}}
+
+
+
+    /* GК ГАЗЭКСПЕРТ brand system — black / white / cyan-blue */
+    :root{
+      --night:#070B10;
+      --night2:#101820;
+      --night3:#1B2731;
+      --ink:#0B1118;
+      --muted:#687581;
+      --blue:#1798AE;
+      --blue2:#BDEBF1;
+      --acid:#1798AE;
+      --paper:#F4F7F9;
+      --white:#FFFFFF;
+      --line:rgba(11,17,24,.12);
+      --shadow:0 24px 80px rgba(5,15,24,.14);
+    }
+    body{background:#F4F7F9;color:#0B1118}
+    ::selection{background:#1798AE;color:#fff}
+    .scroll-progress{background:#1798AE;box-shadow:0 0 12px rgba(23,152,174,.42)}
+    .eyebrow{color:#168DA2}
+    .btn-primary{background:#1798AE;color:#fff;box-shadow:0 12px 30px rgba(23,152,174,.18)}
+    .btn-primary:hover{background:#117F93;box-shadow:0 18px 36px rgba(23,152,174,.25)}
+    .btn-dark{background:#080D12;color:#fff}
+    .btn-dark:hover{background:#17232D}
+    .btn-ghost{border-color:rgba(255,255,255,.42)}
+    .site-header .nav-shell{background:rgba(5,10,15,.78);border-color:rgba(255,255,255,.17);box-shadow:0 12px 38px rgba(0,0,0,.12)}
+    .site-header.scrolled .nav-shell{background:rgba(5,10,15,.96);border-color:rgba(23,152,174,.28);box-shadow:0 12px 42px rgba(0,0,0,.22)}
+    .nav-links a::after{background:#1798AE}
+    .nav-links a:hover{color:#BDEBF1}
+    .nav-cta{background:#1798AE;color:#fff}
+    .nav-cta:hover{background:#117F93}
+    .cart-trigger{border-color:rgba(189,235,241,.34);background:rgba(255,255,255,.08)}
+    .cart-count{background:#1798AE;color:#fff}
+    .menu-toggle{border-color:rgba(189,235,241,.42)}
+    .brand{gap:11px;min-width:250px}
+    .brand-logo-plate{width:53px;height:49px;flex:none;display:grid;place-items:center;padding:3px 4px;background:#fff;border-radius:10px;box-shadow:0 5px 18px rgba(0,0,0,.15)}
+    .brand-logo{width:100%;height:100%;object-fit:contain}
+    .brand-name{font-family:'Golos Display','Onest',sans-serif;font-size:13px;letter-spacing:.045em;font-weight:800;color:#fff;white-space:nowrap}
+    .brand-name small{font-size:7px;letter-spacing:.17em;color:#BDEBF1;margin-top:5px}
+    .hero{background:#070B10}
+    .hero-shade{background:linear-gradient(90deg,rgba(3,8,13,.95) 0%,rgba(3,8,13,.78) 44%,rgba(3,8,13,.26) 100%),linear-gradient(0deg,rgba(3,8,13,.88),transparent 47%)}
+    .hero-spot{background:radial-gradient(circle,rgba(23,152,174,.24),transparent 68%)}
+    .hero-kicker,.hero-side strong,.hero-bottom span::after,.scroll-cue i{color:#BDEBF1}
+    .live-dot{background:#1798AE;box-shadow:0 0 0 0 rgba(23,152,174,.46)}
+    .hero h1 span{color:#7ED2DF}
+    .hero-side{background:rgba(6,18,26,.58);border-color:rgba(189,235,241,.27)}
+    .hero-bottom{background:rgba(4,10,15,.5);border-color:rgba(189,235,241,.18)}
+    .hero-bottom span::after{color:#1798AE}
+    .hero-blueprint svg g[stroke]{stroke:#65C9D8}
+    .hero-blueprint svg g[fill]{fill:#8DDFE9}
+    .ticker{background:#1798AE;color:#fff}
+    .ticker-item::after{color:rgba(255,255,255,.72)}
+    .stats-band{background:#fff;border-bottom:1px solid rgba(9,20,28,.07)}
+    .stat-main strong,.why-points strong{color:#138DA2}
+    .intro{background:linear-gradient(180deg,#FFFFFF 0%,#F2F8FA 100%)}
+    .intro-copy h2 em{color:#1798AE}
+    .intro-copy p{color:#63717D}
+    .check{background:#E4F5F8;color:#138DA2;border-color:rgba(23,152,174,.16)}
+    .intro-stamp{background:#1798AE;color:#fff;box-shadow:0 20px 48px rgba(23,152,174,.2)}
+    .intro-schematic{background:rgba(7,15,22,.94);border-color:rgba(189,235,241,.22)}
+    .schematic-caption,.schematic-footer{color:#A9DDE5}
+    .services{background:#fff}
+    .service-card{background:#0D151D;border-color:rgba(23,152,174,.15);box-shadow:0 14px 36px rgba(5,17,27,.08)}
+    .service-card:hover{background:#111F2A;box-shadow:0 24px 52px rgba(5,17,27,.16)}
+    .service-icon{color:#8DDDE7;border-color:rgba(141,221,231,.42);background:rgba(23,152,174,.11)}
+    .service-card:hover .service-icon{background:#1798AE;color:#fff}
+    .service-bottom small{color:#70CAD8}
+    .service-arrow{background:#1798AE;color:#fff}
+    .cycle{background:#080D12;color:#fff}
+    .cycle .eyebrow{color:#7ED2DF}
+    .cycle .section-head p{color:#A5B2BC}
+    .cycle-tab[aria-selected="true"]{background:rgba(23,152,174,.13);border-color:rgba(23,152,174,.45);box-shadow:inset 3px 0 #1798AE}
+    .cycle-tab b,.cycle-tab[aria-selected="true"] i{color:#8DDFE9}
+    .cycle-detail{background:#101E29;border-color:rgba(189,235,241,.16)}
+    .cycle-detail::after{background:linear-gradient(90deg,rgba(4,12,18,.92),rgba(4,12,18,.22)),linear-gradient(0deg,rgba(4,12,18,.78),transparent 68%)}
+    .cycle-detail-content small,.cycle-detail-cta{color:#8DDFE9;border-bottom-color:#1798AE}
+    .equipment{background:#F1F6F8}
+    .shop-head-side p{color:#65737E}
+    .filter-btn{background:#fff;border-color:rgba(12,26,35,.15);color:#596773}
+    .filter-btn:hover,.filter-btn.active{background:#0B1118;color:#fff;border-color:#0B1118;box-shadow:0 8px 18px rgba(5,17,27,.14)}
+    .equip-card,.product-card{background:#fff;border-color:rgba(10,26,38,.09);box-shadow:0 8px 26px rgba(7,23,34,.055)}
+    .equip-card:hover,.product-card:hover{box-shadow:0 22px 48px rgba(7,23,34,.13);border-color:rgba(23,152,174,.3)}
+    .equip-image,.product-photo{background:#E5F0F3}
+    .product-tag{background:rgba(7,17,25,.86);color:#fff;border-color:rgba(255,255,255,.2)}
+    .equip-body small,.product-brand{color:#168DA2}
+    .equip-cta,.text-link{color:#138DA2}
+    .equip-foot,.shop-bottom{background:#fff;border-color:rgba(11,17,24,.1)}
+    .shop-bottom strong{color:#101820}
+    .shop-note,.shop-disclaimer{color:#74818C}
+    .add-cart{background:#1798AE;color:#fff}
+    .add-cart:hover{background:#117F93;box-shadow:0 8px 18px rgba(23,152,174,.22)}
+    .product-source{color:#138DA2;border-color:#C8D8DE}
+    .product-source:hover{background:#E8F7F9;border-color:#1798AE}
+    .cart-overlay{background:rgba(0,7,12,.56)}
+    .cart-drawer{background:#F8FAFB;color:#0B1118}
+    .cart-drawer-head{border-color:#DDE6EA}
+    .cart-drawer-head .eyebrow{color:#138DA2}
+    .cart-drawer-head p,.cart-row-meta{color:#71808B}
+    .cart-close{border-color:#D3DFE4;color:#34434D}
+    .cart-close:hover{background:#E7F5F7}
+    .cart-empty>span{background:#E3F5F8;color:#138DA2}
+    .cart-empty strong,.cart-summary strong,.cart-form-title{color:#111B24}
+    .cart-row{border-color:#E0E8EB}
+    .qty-control button{border-color:#D4E1E5;color:#138DA2}
+    .cart-remove{color:#168DA2}
+    .cart-drawer-bottom{border-color:#DDE6EA}
+    .cart-form-grid input,.cart-form-grid textarea{border-color:#D4E0E5;background:#fff;color:#0B1118}
+    .cart-form-grid input:focus,.cart-form-grid textarea:focus{border-color:#1798AE;box-shadow:0 0 0 3px rgba(23,152,174,.13)}
+    .cart-consent input{accent-color:#1798AE}
+    .cart-status{background:#E6F6F8;color:#126B7A}
+    .cart-status.error{background:#F9E9E9;color:#943F42}
+    .industries{background:#fff}
+    .industry-card{background:#0E1922}
+    .industry-card:hover{box-shadow:0 24px 48px rgba(6,18,28,.18)}
+    .industry-copy small{color:#8DDFE9}
+    .projects{background:#F3F7F9}
+    .project-main,.project-small{background:#0B151E;box-shadow:0 14px 38px rgba(5,19,30,.1)}
+    .project-main::after,.project-small::after{border-color:rgba(189,235,241,.38);background:rgba(4,14,21,.48);color:#D8F4F7}
+    .why{background:#EAF6F8;color:#0D1820}
+    .why-copy>p{color:#5F6F7B}
+    .faq{background:#fff}
+    .faq-item.open .faq-question i{background:#1798AE;border-color:#1798AE;color:#fff}
+    .contact{background:#070C11;color:#fff}
+    .contact::before{border-color:rgba(23,152,174,.16);box-shadow:0 0 0 80px rgba(23,152,174,.025),0 0 0 160px rgba(23,152,174,.015)}
+    .contact .eyebrow,.contact h2 span{color:#7ED2DF}
+    .contact-points i{background:#1798AE;box-shadow:0 0 12px rgba(23,152,174,.35)}
+    .lead-form{background:#fff;color:#0B1118;border:1px solid rgba(23,152,174,.12)}
+    .lead-form h3{color:#0B1118}
+    .field label{color:#53616D}
+    .field input,.field select,.field textarea{background:#F7FAFB;border-color:#DCE6EA;color:#0B1118}
+    .field input:focus,.field select:focus,.field textarea:focus{border-color:#1798AE;box-shadow:0 0 0 4px rgba(23,152,174,.12)}
+    .consent input{accent-color:#1798AE}
+    .form-success{background:#E6F6F8;color:#126B7A}
+    .footer{background:#05090D;color:#fff}
+    .footer-nav a:hover{color:#7ED2DF}
+    .footer-bottom{color:#82919D}
+    .footer-full-logo{width:94px;height:80px;flex:none;display:grid;place-items:center;padding:4px;background:#fff;border-radius:11px;box-shadow:0 6px 22px rgba(0,0,0,.18)}
+    .footer-full-logo img{width:100%;height:100%;object-fit:contain}
+    .footer-brand .brand-name{font-size:14px}
+    .footer-brand .brand-name{color:#fff}
+    .section-head-mark::after{color:rgba(23,152,174,.42)}
+    .cycle .section-head-mark::after{color:rgba(126,210,223,.36)}
+    .section-head-mark::before{background:linear-gradient(90deg,transparent,rgba(23,152,174,.36))}
+    .section-title::selection,.hero h1::selection{background:#1798AE;color:#fff}
+    .shop-bottom .btn-outline-dark{border-color:#C4D5DB;color:#17232B}
+    .shop-bottom .btn-outline-dark:hover{background:#E7F6F8;border-color:#1798AE}
+    @media(max-width:760px){
+      .brand{min-width:0;gap:7px}
+      .brand-logo-plate{width:41px;height:39px;border-radius:8px;padding:3px}
+      .brand-name{font-size:10px;letter-spacing:.025em}
+      .brand-name small{font-size:6px;letter-spacing:.11em;margin-top:4px}
+      .site-header .nav-shell{background:rgba(5,10,15,.88)}
+      .footer-full-logo{width:74px;height:63px;border-radius:9px;padding:3px}
+    }
+    @media(prefers-reduced-motion:reduce){.brand-logo-plate,.brand-logo{transition:none!important}}
+
+
+    /* Modern brand ticker — minimal, editorial, seamless */
+    .ticker{
+      position:relative;
+      overflow:hidden;
+      padding:0;
+      color:#101820;
+      background:linear-gradient(180deg,#FFFFFF 0%,#F5FAFB 100%);
+      border-top:1px solid rgba(8,20,28,.07);
+      border-bottom:1px solid rgba(8,20,28,.09);
+    }
+    .ticker-layout{
+      min-height:86px;
+      display:grid;
+      grid-template-columns:190px minmax(0,1fr);
+      align-items:center;
+      gap:34px;
+    }
+    .ticker-label{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      color:#596873;
+      font-size:9px;
+      line-height:1.2;
+      font-weight:800;
+      letter-spacing:.16em;
+      white-space:nowrap;
+    }
+    .ticker-label>span:last-child{display:flex;flex-direction:column;gap:5px}
+    .ticker-label small{color:#168DA2;font-size:8px;letter-spacing:.13em;font-weight:800}
+    .ticker-brand-dot{
+      position:relative;
+      width:12px;height:28px;flex:0 0 12px;
+      border-radius:4px;
+      background:#1798AE;
+      box-shadow:6px 0 0 rgba(23,152,174,.12);
+    }
+    .ticker-window{
+      min-width:0;
+      overflow:hidden;
+      -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 3%,#000 97%,transparent 100%);
+      mask-image:linear-gradient(90deg,transparent 0,#000 3%,#000 97%,transparent 100%);
+    }
+    .ticker-track{
+      display:flex;
+      width:max-content;
+      align-items:center;
+      animation:marquee 42s linear infinite;
+      will-change:transform;
+    }
+    .ticker-set{
+      display:flex;
+      align-items:center;
+      gap:42px;
+      flex:0 0 auto;
+      padding-right:42px;
+    }
+    .ticker-item{
+      display:inline-flex;
+      align-items:center;
+      gap:12px;
+      flex:0 0 auto;
+      color:#19252D;
+      white-space:nowrap;
+      font-family:'Golos Display',Onest,sans-serif;
+      font-size:13px;
+      font-weight:600;
+      letter-spacing:-.02em;
+      text-transform:none;
+    }
+    .ticker-item i{
+      width:27px;height:27px;
+      display:grid;place-items:center;
+      border:1px solid rgba(23,152,174,.34);
+      border-radius:50%;
+      color:#168DA2;
+      background:rgba(23,152,174,.055);
+      font-family:Onest,sans-serif;
+      font-size:8px;
+      font-style:normal;
+      font-weight:800;
+      letter-spacing:0;
+      transition:background .3s,color .3s,transform .3s;
+    }
+    .ticker-item:hover i{background:#1798AE;color:#fff;transform:scale(1.08)}
+    .ticker-line{
+      width:30px;height:1px;
+      margin-left:3px;
+      background:linear-gradient(90deg,rgba(23,152,174,.6),rgba(23,152,174,0));
+    }
+    .ticker:hover .ticker-track{animation-play-state:paused}
+    @media(max-width:760px){
+      .ticker-layout{min-height:76px;grid-template-columns:1fr;gap:9px;padding-top:12px;padding-bottom:12px}
+      .ticker-label{gap:9px;font-size:8px;letter-spacing:.13em}
+      .ticker-label small{font-size:7px}
+      .ticker-brand-dot{width:9px;height:21px;flex-basis:9px;border-radius:3px;box-shadow:4px 0 0 rgba(23,152,174,.12)}
+      .ticker-set{gap:27px;padding-right:27px}
+      .ticker-item{gap:9px;font-size:11px}
+      .ticker-item i{width:23px;height:23px;font-size:7px}
+      .ticker-line{width:19px}
+      .ticker-track{animation-duration:36s}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .ticker-window{overflow-x:auto;-webkit-mask-image:none;mask-image:none;scrollbar-width:none}
+      .ticker-window::-webkit-scrollbar{display:none}
+      .ticker-track{animation:none;will-change:auto}
+      .ticker-set[aria-hidden="true"]{display:none}
+    }
+
+
+
+    /* GROUP OF COMPANIES — interactive corporate structure */
+    .group-companies{
+      position:relative;overflow:hidden;
+      background:radial-gradient(circle at 8% 18%,rgba(23,152,174,.075),transparent 25%),linear-gradient(180deg,#f7fbfc 0%,#edf5f7 100%);
+      isolation:isolate;
+    }
+    .group-companies::before,.group-companies::after{content:"";position:absolute;z-index:-1;pointer-events:none;border:1px solid rgba(23,152,174,.11);border-radius:50%}
+    .group-companies::before{width:580px;height:580px;right:-260px;top:80px}
+    .group-companies::after{width:390px;height:390px;right:-165px;top:175px}
+    .group-companies .section-title span{color:#168da3}
+    .group-companies .section-head p{max-width:430px}
+    .group-structure{position:relative;padding:34px 32px 32px;border:1px solid rgba(18,51,60,.1);border-radius:28px;background:rgba(255,255,255,.62);box-shadow:0 24px 70px rgba(11,54,67,.055);backdrop-filter:blur(8px)}
+    .group-hub-card{width:min(100%,520px);margin:0 auto;min-height:120px;padding:20px 24px;display:grid;grid-template-columns:58px 1fr auto;align-items:center;gap:17px;border-radius:20px;background:#07141b;color:#fff;box-shadow:0 18px 45px rgba(3,23,31,.18);position:relative;overflow:hidden}
+    .group-hub-card::after{content:"";position:absolute;right:-60px;top:-105px;width:280px;height:280px;border:1px solid rgba(23,152,174,.35);border-radius:50%;box-shadow:0 0 0 22px rgba(23,152,174,.045),0 0 0 48px rgba(23,152,174,.035)}
+    .group-hub-logo{width:58px;height:58px;padding:8px;display:grid;place-items:center;background:#fff;border-radius:14px;position:relative;z-index:1}
+    .group-hub-logo img{width:100%;height:100%;object-fit:contain}
+    .group-hub-copy,.group-hub-count{position:relative;z-index:1}
+    .group-hub-kicker{display:block;color:#78d0df;font-size:8px;font-weight:800;letter-spacing:.18em;margin-bottom:5px}
+    .group-hub-copy strong{display:block;font:700 23px/1.05 'Golos Display',Onest,sans-serif;letter-spacing:-.04em}
+    .group-hub-copy>span:last-child{display:block;margin-top:7px;color:rgba(255,255,255,.62);font-size:10px}
+    .group-hub-count{padding-left:17px;border-left:1px solid rgba(255,255,255,.17);display:flex;flex-direction:column;align-items:flex-end}
+    .group-hub-count b{font:600 27px/.9 'Golos Display';color:#48b7c8;letter-spacing:-.06em}
+    .group-hub-count span{margin-top:5px;font-size:8px;color:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:.12em}
+    .group-stem{width:1px;height:35px;margin:0 auto;background:linear-gradient(180deg,#168da3,rgba(22,141,163,.38))}
+    .group-node-row{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding-top:34px}
+    .group-node-row::before{content:"";position:absolute;left:16.666%;right:16.666%;top:0;height:1px;background:linear-gradient(90deg,rgba(22,141,163,.24),#168da3,rgba(22,141,163,.24))}
+    .group-node{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-width:0;min-height:185px;padding:19px 19px 16px;border:1px solid #dce8eb;border-radius:17px;background:#fff;color:#17262c;box-shadow:0 8px 22px rgba(11,54,67,.035);transition:transform .35s cubic-bezier(.2,.7,.25,1),box-shadow .35s,border-color .35s,background .35s;cursor:pointer}
+    .group-node::before{content:"";position:absolute;width:1px;height:35px;left:50%;top:-35px;background:rgba(22,141,163,.7);transition:height .3s}
+    .group-node::after{content:"";position:absolute;top:-39px;left:calc(50% - 4px);width:8px;height:8px;border-radius:50%;background:#fff;border:2px solid #168da3;box-shadow:0 0 0 4px rgba(22,141,163,.09)}
+    .group-node:hover{transform:translateY(-5px);border-color:#8ecbd4;box-shadow:0 18px 40px rgba(10,77,91,.1)}
+    .group-node.is-active{border-color:#1697ac;background:linear-gradient(145deg,#fff 0%,#f0fafb 100%);box-shadow:0 15px 34px rgba(10,95,113,.12),inset 0 0 0 1px rgba(22,141,163,.12)}
+    .group-node.is-active .group-node-number{color:#168da3}
+    .group-node-top{width:100%;display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}
+    .group-node-number{font-size:9px;font-weight:800;letter-spacing:.13em;color:#9aa9ad;transition:color .25s}
+    .group-node-icon{width:42px;height:42px;display:grid;place-items:center;border:1px solid #dcebed;border-radius:12px;background:#f5fafb;color:#168da3;transition:background .3s,transform .3s}
+    .group-node-icon svg{width:25px;height:25px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    .group-node:hover .group-node-icon,.group-node.is-active .group-node-icon{background:#e2f4f6;transform:rotate(-4deg)}
+    .group-node-title{display:block;font:600 19px/1.12 'Golos Display',Onest,sans-serif;letter-spacing:-.035em;color:#14252b}
+    .group-node-legal{margin-top:7px;color:#168da3;font-size:8px;line-height:1.35;font-weight:800;letter-spacing:.105em}
+    .group-node-summary{margin-top:12px;color:#69797d;font-size:10px;line-height:1.55;max-width:290px}
+    .group-node-bottom{width:100%;margin-top:auto;padding-top:16px;display:flex;justify-content:space-between;align-items:center;color:#8a999d;font-size:9px;font-weight:700}
+    .group-node-bottom i{width:24px;height:24px;display:grid;place-items:center;border:1px solid #e0eaec;border-radius:50%;font-size:13px;font-style:normal;color:#168da3;transition:transform .25s,background .25s,color .25s}
+    .group-node:hover .group-node-bottom i,.group-node.is-active .group-node-bottom i{transform:translate(2px,-2px);background:#168da3;color:#fff}
+    .group-bridge{height:36px;width:1px;margin:0 auto;background:linear-gradient(180deg,rgba(22,141,163,.68),rgba(22,141,163,.3))}
+    .group-detail{margin-top:28px;display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:23px;align-items:center;padding:26px 28px;border:1px solid rgba(22,141,163,.2);border-radius:20px;background:#fff;box-shadow:0 15px 42px rgba(15,54,65,.06);transition:opacity .25s,transform .25s,border-color .25s}
+    .group-detail.is-changing{opacity:.42;transform:translateY(7px)}
+    .group-detail-index{height:100%;min-height:100px;border-right:1px solid #e2edef;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;color:#168da3;font-size:10px;font-weight:800;letter-spacing:.12em}
+    .group-detail-orbit{position:relative;width:52px;height:52px;border:1px solid rgba(22,141,163,.3);border-radius:50%;display:grid;place-items:center;margin-bottom:2px}
+    .group-detail-orbit::before,.group-detail-orbit::after{content:"";position:absolute;inset:7px;border:1px dashed rgba(22,141,163,.35);border-radius:50%}
+    .group-detail-orbit::after{inset:16px;border-style:solid}
+    .group-detail-orbit i{position:absolute;width:5px;height:5px;border-radius:50%;background:#168da3;top:4px;right:9px;box-shadow:0 0 0 4px rgba(22,141,163,.1)}
+    .group-detail-orbit i:nth-child(2){top:auto;right:auto;bottom:8px;left:0;width:4px;height:4px;background:#07141b}
+    .group-detail-orbit i:nth-child(3){top:24px;right:6px;width:3px;height:3px;background:#7ccbd6}
+    .group-detail-kicker{display:block;color:#8b9b9f;font-size:8px;font-weight:800;letter-spacing:.18em}
+    .group-detail-main h3{margin:5px 0 8px;font:600 clamp(21px,2.1vw,29px)/1.08 'Golos Display',Onest,sans-serif;letter-spacing:-.04em;color:#15262c}
+    .group-detail-main p{max-width:790px;margin:0;color:#627377;font-size:11px;line-height:1.75}
+    .group-detail-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
+    .group-detail-tags span{padding:6px 9px;border:1px solid #d9e8eb;border-radius:999px;background:#f5fafb;color:#168da3;font-size:8px;font-weight:800;letter-spacing:.035em}
+    .group-detail-link{display:inline-flex;align-items:center;gap:15px;white-space:nowrap;padding:13px 15px;border-radius:11px;background:#078da4;color:#fff;font-size:10px;font-weight:800;transition:background .25s,transform .25s}
+    .group-detail-link:hover{background:#05758a;transform:translateY(-2px)}
+    .group-detail-link span{font-size:16px}
+    .group-source-note{max-width:940px;margin:16px auto 0;color:#8b9a9e;font-size:9px;line-height:1.6;text-align:center}
+    @media(max-width:1050px){
+      .group-structure{padding:25px 20px}.group-node-row{gap:11px}.group-node{padding:16px 14px;min-height:195px}.group-node-title{font-size:17px}.group-detail{grid-template-columns:65px minmax(0,1fr);gap:18px}.group-detail-link{grid-column:2;justify-self:start}
+    }
+    @media(max-width:760px){
+      .group-companies{padding:88px 0}.group-structure{padding:17px 13px;border-radius:20px}.group-hub-card{grid-template-columns:46px 1fr auto;gap:11px;min-height:94px;padding:15px 13px;border-radius:15px}.group-hub-logo{width:46px;height:46px;padding:6px;border-radius:11px}.group-hub-copy strong{font-size:18px}.group-hub-copy>span:last-child{font-size:8px}.group-hub-count{padding-left:10px}.group-hub-count b{font-size:22px}.group-hub-count span{font-size:7px}.group-stem{height:24px}
+      .group-node-row{grid-template-columns:1fr;gap:11px;padding:0 0 0 19px}.group-node-row::before{left:7px;right:auto;top:0;bottom:0;width:1px;height:auto;background:rgba(22,141,163,.3)}.group-node{min-height:0;padding:15px 15px 13px;border-radius:14px}.group-node::before{width:13px;height:1px;left:-13px;top:27px;background:rgba(22,141,163,.7)}.group-node::after{width:7px;height:7px;left:-17px;top:24px}.group-node-top{margin-bottom:9px}.group-node-icon{width:34px;height:34px}.group-node-icon svg{width:21px;height:21px}.group-node-title{font-size:17px}.group-node-summary{margin-top:7px;font-size:10px}.group-node-bottom{padding-top:10px}.group-bridge{height:20px;margin-left:19px}
+      .group-detail{grid-template-columns:1fr;gap:13px;margin-top:17px;padding:18px;border-radius:15px}.group-detail-index{min-height:auto;flex-direction:row;align-items:center;border-right:0;border-bottom:1px solid #e2edef;padding-bottom:12px}.group-detail-orbit{width:38px;height:38px;margin:0}.group-detail-main p{font-size:10px}.group-detail-link{grid-column:auto;justify-self:stretch;justify-content:space-between}.group-source-note{text-align:left;padding:0 4px;font-size:8px}
+    }
+    @media(prefers-reduced-motion:reduce){.group-node,.group-detail,.group-node-icon,.group-detail-link{transition:none!important}}
+
+  
+    .shop-teaser-section{padding:112px 0;background:#f3f8f9}
+    .shop-teaser{display:grid;grid-template-columns:1.04fr .96fr;min-height:510px;overflow:hidden;border:1px solid #dce8eb;border-radius:28px;background:#fff;box-shadow:0 26px 70px rgba(7,23,34,.07)}
+    .shop-teaser-copy{padding:clamp(28px,5vw,68px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+    .shop-teaser-index{margin-top:25px;color:#1798ae;font:800 10px 'Onest',sans-serif;letter-spacing:.16em}
+    .shop-teaser-copy .section-title{margin:13px 0 18px;font-size:clamp(38px,4.2vw,57px)}
+    .shop-teaser-copy .section-title span{color:#1798ae}
+    .shop-teaser-copy>p{max-width:560px;margin:0;color:#65737c;font-size:13px;line-height:1.9}
+    .shop-teaser-actions{display:flex;align-items:center;gap:23px;flex-wrap:wrap;margin-top:27px}
+    .shop-teaser-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:29px}
+    .shop-teaser-tags span{padding:8px 10px;border:1px solid #dbe8eb;border-radius:999px;color:#5b7079;font-size:9px;font-weight:700}
+    .shop-teaser-visual{position:relative;display:block;min-height:510px;overflow:hidden;background:#0b1920;color:#fff}
+    .shop-teaser-visual>img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+    .shop-teaser-visual:hover>img{transform:scale(1.055)}
+    .shop-teaser-visual-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,13,18,.05),rgba(4,13,18,.84)),linear-gradient(90deg,rgba(4,13,18,.1),transparent)}
+    .shop-teaser-caption{position:absolute;left:35px;right:35px;bottom:35px;display:flex;flex-direction:column;align-items:flex-start}
+    .shop-teaser-caption small{color:#8ed8e2;font-size:9px;font-weight:800;letter-spacing:.16em}
+    .shop-teaser-caption strong{margin:12px 0 17px;font:700 clamp(28px,3vw,42px)/1.05 'Golos Display',sans-serif;letter-spacing:-.045em}
+    .shop-teaser-caption span{padding:10px 13px;border:1px solid rgba(255,255,255,.55);border-radius:9px;color:#fff;font-size:10px;font-weight:800;backdrop-filter:blur(8px)}
+    .shop-teaser-visual-mark{position:absolute;top:25px;right:27px;color:rgba(255,255,255,.72);font:700 11px 'Onest',sans-serif;letter-spacing:.2em}
+    @media(max-width:900px){.shop-teaser{grid-template-columns:1fr}.shop-teaser-copy{padding:35px}.shop-teaser-visual{min-height:360px}}
+    @media(max-width:760px){.shop-teaser-section{padding:70px 0}.shop-teaser{border-radius:20px}.shop-teaser-copy{padding:27px 22px}.shop-teaser-copy .section-title{font-size:clamp(35px,9vw,47px)}.shop-teaser-copy>p{font-size:11px}.shop-teaser-actions{gap:15px}.shop-teaser-visual{min-height:310px}.shop-teaser-caption{left:22px;right:22px;bottom:22px}.shop-teaser-caption strong{font-size:29px}}
+
+
+    /* Hero video: real footage from the customer's uploaded company film */
+    .hero-media{
+      overflow:hidden;
+      background:#070B10 url("assets/hero-poster.jpg") center 48% / cover no-repeat;
+    }
+    .hero-media video{
+      width:100%;height:100%;object-fit:cover;object-position:center 48%;
+      opacity:.9;filter:saturate(.9) contrast(1.08) brightness(.82);
+      transform:scale(1.025);animation:hero-drift 34s ease-in-out infinite alternate;
+      will-change:transform;
+    }
+    .hero-shade{
+      background:
+        linear-gradient(90deg,rgba(3,8,13,.74) 0%,rgba(3,8,13,.57) 42%,rgba(3,8,13,.25) 76%,rgba(3,8,13,.18) 100%),
+        linear-gradient(0deg,rgba(3,8,13,.78) 0%,rgba(3,8,13,.22) 46%,rgba(3,8,13,.08) 100%);
+    }
+    .hero-copy{position:relative;isolation:isolate;}
+    .hero-copy::before{
+      content:"";position:absolute;z-index:-1;pointer-events:none;
+      inset:-34px -56px -34px -30px;border-radius:26px;
+      background:linear-gradient(90deg,rgba(2,8,14,.36) 0%,rgba(2,8,14,.19) 63%,rgba(2,8,14,0) 100%);
+      filter:blur(13px);
+    }
+    .hero h1,.hero-lead,.hero-kicker,.hero-meta{ text-shadow:0 2px 18px rgba(0,0,0,.24); }
+    .hero-blueprint{opacity:.13;mix-blend-mode:screen;}
+    .hero-side{background:rgba(5,15,22,.58);border-color:rgba(189,235,241,.3);box-shadow:0 22px 65px rgba(0,0,0,.22);}
+    @media(max-width:760px){
+      .hero-media video{object-position:58% center;opacity:.88;filter:saturate(.86) contrast(1.08) brightness(.72);}
+      .hero-shade{
+        background:
+          linear-gradient(90deg,rgba(3,8,13,.78) 0%,rgba(3,8,13,.61) 58%,rgba(3,8,13,.4) 100%),
+          linear-gradient(0deg,rgba(3,8,13,.84) 0%,rgba(3,8,13,.3) 52%,rgba(3,8,13,.12) 100%);
+      }
+      .hero-copy::before{inset:-22px -18px -22px -18px;border-radius:18px;filter:blur(9px);background:linear-gradient(90deg,rgba(2,8,14,.34),rgba(2,8,14,.12));}
+      .hero-blueprint{opacity:.08;}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .hero-media video{display:none;}
+      .hero-media{background:#070B10 url("assets/hero-poster.jpg") center / cover no-repeat;}
+      .hero-media video,.hero-copy::before{animation:none;}
+    }
+
+
+
+    /* Realised objects marquee — real frames from the company's supplied film */
+    .objects-strip{
+      position:relative;overflow:hidden;padding:74px 0 78px;color:#F4FAFC;
+      background:radial-gradient(ellipse at 82% 0%,rgba(23,152,174,.16),transparent 36%),#070D13;
+      border-top:1px solid rgba(23,152,174,.2);
+    }
+    .objects-strip::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.13;background-image:linear-gradient(rgba(141,221,231,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(141,221,231,.12) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(180deg,transparent,#000 22%,#000 75%,transparent)}
+    .objects-strip-head{position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-bottom:30px}
+    .objects-strip-kicker{display:flex;align-items:center;gap:10px;color:#8DDDE7;font-size:9px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+    .objects-strip-kicker::before{content:"";width:22px;height:2px;background:#1798AE;box-shadow:0 0 14px rgba(23,152,174,.7)}
+    .objects-strip-title{margin:13px 0 0;font-family:"Golos Display","Onest",sans-serif;font-size:clamp(32px,4vw,54px);line-height:.98;letter-spacing:-.055em;font-weight:600}
+    .objects-strip-title span{color:#7ED2DF}
+    .objects-strip-meta{display:flex;align-items:center;gap:18px;max-width:390px;padding:0 0 3px;color:rgba(236,245,248,.66);font-size:11px;line-height:1.75}
+    .objects-strip-count{flex:none;padding-left:17px;border-left:1px solid rgba(189,235,241,.22)}
+    .objects-strip-count strong{display:block;color:#8DDFE7;font-family:"Golos Display";font-size:31px;line-height:1;letter-spacing:-.05em}
+    .objects-strip-count small{display:block;margin-top:5px;color:rgba(236,245,248,.48);font-size:8px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+    .objects-marquee{position:relative;z-index:1;overflow:hidden;padding:4px 0 12px;mask-image:linear-gradient(90deg,transparent 0,#000 3.5%,#000 96.5%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 3.5%,#000 96.5%,transparent 100%)}
+    .objects-marquee-track{display:flex;width:max-content;will-change:transform;animation:objects-marquee 58s linear infinite}
+    .objects-marquee:hover .objects-marquee-track,.objects-marquee:focus-within .objects-marquee-track{animation-play-state:paused}
+    .objects-marquee-set{display:flex;gap:15px;padding-right:15px}
+    .object-marquee-card{position:relative;display:block;flex:0 0 clamp(248px,28vw,360px);height:188px;overflow:hidden;padding:0;text-align:left;border:1px solid rgba(189,235,241,.2);border-radius:16px;background:#14222c;color:#fff;cursor:pointer;isolation:isolate;transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
+    .object-marquee-card:hover,.object-marquee-card:focus-visible{transform:translateY(-5px);border-color:rgba(126,210,223,.78);box-shadow:0 18px 38px rgba(0,0,0,.26);outline:none}
+    .object-marquee-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.82);transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .5s}
+    .object-marquee-card:hover img,.object-marquee-card:focus-visible img{transform:scale(1.07);filter:saturate(1.03)}
+    .object-marquee-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,9,15,.08) 8%,rgba(2,9,15,.2) 42%,rgba(2,9,15,.9) 100%)}
+    .object-marquee-index{position:absolute;z-index:2;top:13px;left:14px;padding:6px 8px;border:1px solid rgba(255,255,255,.32);border-radius:6px;background:rgba(4,13,20,.48);backdrop-filter:blur(8px);color:#D8F3F6;font-size:8px;font-weight:800;letter-spacing:.15em}
+    .object-marquee-copy{position:absolute;z-index:2;left:16px;right:16px;bottom:15px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+    .object-marquee-copy small{display:block;margin-bottom:6px;color:#8DDFE7;font-size:8px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+    .object-marquee-copy strong{display:block;max-width:260px;color:#fff;font-family:"Golos Display","Onest",sans-serif;font-size:18px;line-height:1.05;letter-spacing:-.025em}
+    .object-marquee-arrow{flex:none;width:32px;height:32px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.45);border-radius:50%;color:#fff;font-size:15px;transition:background .3s,color .3s,transform .3s}
+    .object-marquee-card:hover .object-marquee-arrow{background:#1798AE;border-color:#1798AE;transform:rotate(45deg)}
+    .objects-strip-note{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:18px;color:rgba(236,245,248,.43);font-size:9px;line-height:1.6}
+    .objects-strip-note a{color:#8DDFE7;font-weight:800;white-space:nowrap}
+    @keyframes objects-marquee{to{transform:translateX(-50%)}}
+    @media(max-width:760px){
+      .objects-strip{padding:55px 0 58px}
+      .objects-strip-head{display:block;margin-bottom:22px}
+      .objects-strip-title{font-size:clamp(34px,10vw,46px)}
+      .objects-strip-meta{margin-top:17px;max-width:100%;font-size:10px}
+      .object-marquee-card{flex-basis:78vw;height:170px}
+      .objects-marquee-track{animation-duration:48s}
+      .objects-strip-note{align-items:flex-start;flex-direction:column;gap:8px}
+    }
+    @media(prefers-reduced-motion:reduce){.objects-marquee-track{animation:none}.object-marquee-card,.object-marquee-card img{transition:none}}
+
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-shell">
+      <a class="brand" href="#top" aria-label="ГК ГАЗЭКСПЕРТ — главная">
+        <span class="brand-logo-plate"><img class="brand-logo" src="assets/logo-emblem-color.png" alt="" /></span>
+        <span class="brand-name">ГК ГАЗЭКСПЕРТ<small>ИНЖЕНЕРНЫЕ РЕШЕНИЯ</small></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Главная навигация">
+        <a href="#services">Услуги</a><a href="#group">Группа компаний</a><a href="#cycle">Полный цикл</a><a href="shop.html">Магазин</a><a href="#industries">Отрасли</a><a href="#projects">Объекты</a><a href="#contact">Контакты</a>
+      </nav>
+      <div class="nav-right"><a class="btn btn-primary nav-cta" href="shop.html">Каталог оборудования <span class="arrow">↗</span></a><button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false">☰</button></div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="ГК Газэксперт — инженерные решения полного цикла">
+      <div class="hero-media" aria-hidden="true"><video autoplay muted loop playsinline preload="auto" poster="assets/hero-poster.jpg" aria-hidden="true" disablepictureinpicture><source src="assets/hero.mp4" type="video/mp4">Ваш браузер не поддерживает фоновое видео.</video></div>
+      <div class="hero-shade"></div><div class="hero-grain"></div><div class="hero-blueprint" aria-hidden="true"><svg viewBox="0 0 760 590" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="heroGrid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0V34" stroke="white" stroke-opacity=".16" stroke-width=".7"/></pattern></defs><rect width="760" height="590" fill="url(#heroGrid)"/><g stroke="#D8D1C2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".8"><path d="M82 370H205V292H330V210H480V292H618V410H700"/><path d="M205 370V468H344V410H480M330 292V370H420V410"/><path d="M330 210V128H480V210M480 292V370H618"/><rect x="285" y="170" width="90" height="40" rx="8"/><rect x="433" y="252" width="94" height="40" rx="8"/><circle cx="205" cy="370" r="17"/><circle cx="330" cy="292" r="17"/><circle cx="480" cy="292" r="17"/><circle cx="618" cy="410" r="17"/><path d="M196 361L214 379M214 361L196 379M321 283L339 301M339 283L321 301M471 283L489 301M489 283L471 301M609 401L627 419M627 401L609 419"/><path d="M126 352V388M108 370H144M665 392V428M647 410H683"/></g><g fill="#D8D1C2" opacity=".9"><circle cx="82" cy="370" r="4"/><circle cx="700" cy="410" r="4"/><circle cx="480" cy="128" r="4"/></g><g fill="white" font-family="Arial,sans-serif" font-size="10" letter-spacing="2" opacity=".7"><text x="88" y="342">GAS INLET</text><text x="289" y="151">METERING</text><text x="542" y="272">CONTROL</text><text x="618" y="447">OUTPUT</text></g><g stroke="white" stroke-opacity=".38" stroke-width="1"><path d="M540 78H690M540 88H640M62 518H220M62 528H166"/></g></svg></div><div class="hero-spot" id="heroSpot"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <div class="hero-kicker"><span class="live-dot"></span> Инженерные решения · вся Россия</div>
+          <h1>Газовые решения <span>полного цикла.</span></h1>
+          <p class="hero-lead">Проектируем, комплектуем и сопровождаем объекты газового хозяйства — от инженерной задачи и поставки оборудования до монтажа, метрологических работ и обслуживания.</p>
+          <div class="hero-actions"><a class="btn btn-primary" href="#contact">Обсудить проект <span class="arrow">↗</span></a><a class="btn btn-ghost" href="#services">Смотреть направления <span class="arrow">↓</span></a><a class="btn btn-ghost" href="shop.html">Каталог оборудования <span class="arrow">↗</span></a></div>
+          <div class="hero-meta"><span>Проектирование</span><span>Метрология</span><span>Монтаж и сервис</span></div>
+        </div>
+        <aside class="hero-side float"><small>Практический опыт</small><strong data-counter="100" data-suffix="+">0</strong><small>реализованных объектов</small><p>Комплексные инженерные задачи для промышленности и газового хозяйства.</p></aside>
+      </div>
+      <div class="scroll-cue"><i></i>Листайте вниз</div>
+      <div class="hero-bottom"><div class="container"><span>Проектирование</span><span>Поставка</span><span>Метрология</span><span>Монтаж и сдача</span><span>Обслуживание</span></div></div>
+    </section>
+
+    <div class="ticker" role="region" aria-label="Направления работы ГК ГАЗЭКСПЕРТ">
+      <div class="container ticker-layout">
+        <div class="ticker-label"><span class="ticker-brand-dot" aria-hidden="true"></span><span>НАПРАВЛЕНИЯ ГК<small>ГАЗЭКСПЕРТ / ПОЛНЫЙ ЦИКЛ</small></span></div>
+        <div class="ticker-window">
+          <div class="ticker-track">
+            <div class="ticker-set">
+              <span class="ticker-item"><i>01</i><strong>Проектирование</strong><span class="ticker-line"></span></span>
+              <span class="ticker-item"><i>02</i><strong>Поставка оборудования</strong><span class="ticker-line"></span></span>
+              <span class="ticker-item"><i>03</i><strong>Метрологическая экспертиза</strong><span class="ticker-line"></span></span>
+              <span class="ticker-item"><i>04</i><strong>Поверка</strong><span class="ticker-line"></span></span>
+              <span class="ticker-item"><i>05</i><strong>Монтаж и сдача</strong><span class="ticker-line"></span></span>
+              <span class="ticker-item"><i>06</i><strong>Сервисное обслуживание</strong><span class="ticker-line"></span></span>
+            </div>
+            <div class="ticker-set" aria-hidden="true">
+              <span class="ticker-item"><i>01</i><strong>Проектирование</strong><span class="ticker-line"></span></span>
+              <span class="ticker-item"><i>02</i><strong>Поставка оборудования</strong><span class="ticker-line"></span></span>
+              <span class="ticker-item"><i>03</i><strong>Метрологическая экспертиза</strong><span class="ticker-line"></span></span>
+              <span class="ticker-item"><i>04</i><strong>Поверка</strong><span class="ticker-line"></span></span>
+              <span class="ticker-item"><i>05</i><strong>Монтаж и сдача</strong><span class="ticker-line"></span></span>
+              <span class="ticker-item"><i>06</i><strong>Сервисное обслуживание</strong><span class="ticker-line"></span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="stats-band"><div class="container stats-grid" data-reveal>
+      <div class="stat-main"><strong>100+</strong><span>реализованных объектов</span></div>
+      <div class="stat"><strong>Полный цикл</strong><span>от проекта до сопровождения</span></div>
+      <div class="stat"><strong>Комплексный подход</strong><span>инженерия, оборудование, сервис</span></div>
+      <div class="stat"><strong>Вся Россия</strong><span>работа с заказчиками по регионам</span></div>
+    </div></section>
+
+    <section class="section intro" id="about"><div class="container intro-layout">
+      <div class="intro-copy" data-reveal="left"><div class="eyebrow">ГК Газэксперт</div><h2>Одна команда.<br><em>Вся инженерная цепочка.</em></h2>
+        <p>Объединяем ключевые этапы работы с газовым оборудованием в единую последовательность. Заказчик может обратиться за отдельной услугой или передать нам комплекс взаимосвязанных задач — от технического решения до дальнейшего обслуживания.</p>
+        <div class="intro-list"><span><i class="check">✓</i>Единая логика проекта</span><span><i class="check">✓</i>Подбор оборудования под задачу</span><span><i class="check">✓</i>Метрологическое сопровождение</span><span><i class="check">✓</i>Поддержка после запуска</span></div>
+      </div>
+      <div class="intro-collage stagger" data-reveal="right">
+        <div class="photo-tile"><img src="assets/gas-skid.jpg" alt="Промышленный газовый узел учёта и регулирования" loading="lazy"><span class="photo-label">Инженерные системы</span></div>
+        <div class="photo-tile"><img src="assets/metrology-tech.jpg" alt="Специалист выполняет настройку измерительного оборудования" loading="lazy"><span class="photo-label">Метрология и точность</span></div>
+        <div class="photo-tile"><img src="assets/modular-boiler.jpg" alt="Модульная инженерная установка" loading="lazy"><span class="photo-label">Оборудование и комплектация</span></div>
+        <div class="intro-stamp">ТЕХНИЧЕСКАЯ<br>ЭКСПЕРТИЗА<br>НА КАЖДОМ ЭТАПЕ</div><div class="intro-schematic" aria-hidden="true"><span class="schematic-caption">ENGINEERING / 360°</span><svg viewBox="0 0 260 150" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M18 105H72V65H130V35H192V82H238" stroke="#BFCAC2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 65V125H130V105H192" stroke="#899A91" stroke-width="2" stroke-linecap="round"/><circle cx="72" cy="65" r="8" stroke="#D8D1C2" stroke-width="2"/><circle cx="130" cy="35" r="8" stroke="#D8D1C2" stroke-width="2"/><circle cx="192" cy="82" r="8" stroke="#D8D1C2" stroke-width="2"/><path d="M66 59L78 71M78 59L66 71M124 29L136 41M136 29L124 41" stroke="#D8D1C2" stroke-width="1.5"/><path d="M18 118V131M12 124H24M238 95V108M232 101H244" stroke="#899A91" stroke-width="1.5"/><circle cx="220" cy="27" r="15" stroke="#899A91" stroke-dasharray="3 4"/><path d="M220 18V27L226 31" stroke="#D8D1C2" stroke-width="1.5" stroke-linecap="round"/></svg><span class="schematic-footer">PROJECT · SUPPLY · SERVICE</span></div>
+      </div>
+    </div></section>
+
+    <section class="section group-companies" id="group" aria-labelledby="groupTitle">
+      <div class="container">
+        <div class="section-head section-head-mark" data-mark="GROUP / 06 COMPANIES" data-reveal>
+          <div>
+            <div class="eyebrow">Структура группы</div>
+            <h2 class="section-title" id="groupTitle">Шесть компаний.<br><span>Единая инженерная система.</span></h2>
+          </div>
+          <p>ГК ГАЗЭКСПЕРТ объединяет организации с разными специализациями: от проектирования и метрологии до производства оборудования, поставок и строительства газовой инфраструктуры.</p>
+        </div>
+
+        <div class="group-structure" data-reveal>
+          <div class="group-hub-card">
+            <div class="group-hub-logo"><img src="assets/logo-emblem-color.png" alt="Знак ГК ГАЗЭКСПЕРТ"></div>
+            <div class="group-hub-copy">
+              <span class="group-hub-kicker">ГРУППА КОМПАНИЙ</span>
+              <strong>ГК ГАЗЭКСПЕРТ</strong>
+              <span>Единый контур инженерных компетенций</span>
+            </div>
+            <div class="group-hub-count"><b>06</b><span>компаний</span></div>
+          </div>
+
+          <div class="group-stem" aria-hidden="true"></div>
+          <div class="group-node-row" role="tablist" aria-label="Компании группы, первая часть">
+            <button class="group-node is-active" type="button" role="tab" aria-selected="true" aria-controls="groupCompanyPanel" data-company="ek-center">
+              <span class="group-node-top"><span class="group-node-number">01 / 06</span><span class="group-node-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M8 39V10h22l10 10v19H8Z"/><path d="M30 10v11h10M15 27h18M15 33h12M15 20h8"/></svg></span></span>
+              <span class="group-node-title">ЕК Центр Экспертиз</span>
+              <span class="group-node-legal">ООО · ПРОЕКТИРОВАНИЕ И СЕРВИС</span>
+              <span class="group-node-summary">Проекты газоснабжения, УКУГ, поверка и обслуживание.</span>
+              <span class="group-node-bottom"><span>Профиль компании</span><i>↗</i></span>
+            </button>
+            <button class="group-node" type="button" role="tab" aria-selected="false" aria-controls="groupCompanyPanel" data-company="gazteplosnab">
+              <span class="group-node-top"><span class="group-node-number">02 / 06</span><span class="group-node-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M7 16h21l5 8h8v13H7V16Z"/><path d="M28 16v8h13M14 37a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM34 37a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/><path d="M12 22h8"/></svg></span></span>
+              <span class="group-node-title">ГазТеплоСнаб</span>
+              <span class="group-node-legal">ООО · ПОСТАВКА ОБОРУДОВАНИЯ</span>
+              <span class="group-node-summary">ГРПШ, МКНР, БМК, котлы и горелки.</span>
+              <span class="group-node-bottom"><span>Профиль компании</span><i>↗</i></span>
+            </button>
+            <button class="group-node" type="button" role="tab" aria-selected="false" aria-controls="groupCompanyPanel" data-company="so-center">
+              <span class="group-node-top"><span class="group-node-number">03 / 06</span><span class="group-node-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><circle cx="21" cy="21" r="11"/><path d="m29 29 10 10M21 14v14M14 21h14M21 17l4 4-4 4-4-4 4-4Z"/></svg></span></span>
+              <span class="group-node-title">СО Центр Экспертиз</span>
+              <span class="group-node-legal">ООО · МЕТРОЛОГИЯ И СМР</span>
+              <span class="group-node-summary">Измерительное оборудование, экспертиза проектов и монтаж.</span>
+              <span class="group-node-bottom"><span>Профиль компании</span><i>↗</i></span>
+            </button>
+          </div>
+
+          <div class="group-bridge" aria-hidden="true"><span></span></div>
+          <div class="group-node-row group-node-row-second" role="tablist" aria-label="Компании группы, вторая часть">
+            <button class="group-node" type="button" role="tab" aria-selected="false" aria-controls="groupCompanyPanel" data-company="isc-auto">
+              <span class="group-node-top"><span class="group-node-number">04 / 06</span><span class="group-node-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M7 40V18l17-10 17 10v22H7Z"/><path d="M14 40V25h20v15M18 30h4M27 30h4M18 35h4M27 35h4M4 18l20-12 20 12"/></svg></span></span>
+              <span class="group-node-title">ИСЦ «Автоматизация»</span>
+              <span class="group-node-legal">ООО · ПРОИЗВОДСТВО</span>
+              <span class="group-node-summary">БМК, МКНР и шкафные газораспределительные пункты.</span>
+              <span class="group-node-bottom"><span>Профиль компании</span><i>↗</i></span>
+            </button>
+            <button class="group-node" type="button" role="tab" aria-selected="false" aria-controls="groupCompanyPanel" data-company="teplobox">
+              <span class="group-node-top"><span class="group-node-number">05 / 06</span><span class="group-node-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M26 7c2 9-7 10-5 18 1 3 4 4 6 2 3-3 2-7 1-9 8 5 12 13 8 20-3 6-9 8-15 6-7-2-11-8-9-15 1-5 5-9 9-12-1 6 1 8 3 8 4-2 2-10 2-18Z"/></svg></span></span>
+              <span class="group-node-title">ТЕПЛОБОКС</span>
+              <span class="group-node-legal">ООО · ТЕПЛОВОЕ ОБОРУДОВАНИЕ</span>
+              <span class="group-node-summary">Конденсационные котлы «Галиев» и малогабаритные тепловые установки.</span>
+              <span class="group-node-bottom"><span>Профиль компании</span><i>↗</i></span>
+            </button>
+            <button class="group-node" type="button" role="tab" aria-selected="false" aria-controls="groupCompanyPanel" data-company="sk-orenteks">
+              <span class="group-node-top"><span class="group-node-number">06 / 06</span><span class="group-node-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M6 38h36M10 38V21l8-6 8 6v17M26 38V12l8-5 8 5v26"/><path d="M15 26h6M15 31h6M31 19h6M31 25h6M31 31h6"/><path d="M4 21h8M36 7l4-3"/></svg></span></span>
+              <span class="group-node-title">СК-Орентекс</span>
+              <span class="group-node-legal">ООО · СТРОИТЕЛЬСТВО ГАЗОПРОВОДОВ</span>
+              <span class="group-node-summary">Наружные газопроводы и исполнительная документация.</span>
+              <span class="group-node-bottom"><span>Профиль компании</span><i>↗</i></span>
+            </button>
+          </div>
+
+          <div class="group-detail" id="groupCompanyPanel" role="tabpanel" aria-live="polite" aria-labelledby="groupDetailTitle">
+            <div class="group-detail-index"><span id="groupDetailIndex">01 / 06</span><div class="group-detail-orbit" aria-hidden="true"><i></i><i></i><i></i></div></div>
+            <div class="group-detail-main">
+              <span class="group-detail-kicker">КОМПАНИЯ ГРУППЫ</span>
+              <h3 id="groupDetailTitle">ООО ЕК Центр Экспертиз</h3>
+              <p id="groupDetailText">Разработка проектов газоснабжения. Монтаж и сдача УКУГ в эксплуатацию. Обслуживание котельных и узлов учёта газа. Поверка, ремонт УКУГ и вспомогательного оборудования. Является официальным сервисным центром производителей: ООО «ТауГаз», НПП «Ирвис», ООО «Техномер». Совместно с уральским филиалом АСМС проводит обучение по программам повышения квалификации в области метрологии.</p>
+              <div class="group-detail-tags" id="groupDetailTags"><span>Проектирование</span><span>УКУГ</span><span>Поверка и сервис</span></div>
+            </div>
+            <a class="group-detail-link" id="groupDetailLink" href="#services">Перейти к направлениям <span>↗</span></a>
+          </div>
+        </div>
+        <p class="group-source-note">Состав группы и описание специализаций представлены по предоставленному материалу. Юридические наименования, партнёрские статусы и перечень полномочий следует подтвердить перед публикацией.</p>
+      </div>
+    </section>
+
+    <section class="section services" id="services"><div class="container">
+      <div class="section-head section-head-mark" data-mark="01 / SERVICES" data-reveal><div><div class="eyebrow">Что мы делаем</div><h2 class="section-title">От инженерной идеи<br>до работающего объекта.</h2></div><p>Каждое направление — самостоятельная компетенция. Вместе они формируют комплексное решение для газового хозяйства.</p></div>
+      <div class="services-grid stagger" data-reveal>
+        <a class="service-card" href="#contact"><img src="assets/factory.jpg" alt="Инженерное проектирование" loading="lazy"><div class="service-card-content"><div class="service-topline"><span class="service-no">01 / ИНЖИНИРИНГ</span><span class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5h16M6.5 16V4.5h11V16M9 8h6M9 11.5h6M9 15h3"/><path d="M3 4.5h2M19 4.5h2"/></svg></span></div><div class="service-bottom"><small>Разработка решений</small><h3>Проектирование</h3><p>Технические решения с учётом параметров объекта и требований к эксплуатации.</p></div><span class="service-arrow">↗</span></div></a>
+        <a class="service-card" href="shop.html"><img src="assets/gas-skid.jpg" alt="Поставка промышленного газового оборудования" loading="lazy"><div class="service-card-content"><div class="service-topline"><span class="service-no">02 / КОМПЛЕКТАЦИЯ</span><span class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5z"/><path d="M4 7.5 12 12l8-4.5M12 12v9M8 5.2l8 4.5"/></svg></span></div><div class="service-bottom"><small>Подбор и поставка</small><h3>Оборудование</h3><p>Подбор, комплектация и поставка оборудования под задачи конкретного объекта.</p></div><span class="service-arrow">↗</span></div></a>
+        <a class="service-card" href="#contact"><img src="assets/metrology-tech.jpg" alt="Метрологическая экспертиза и измерения" loading="lazy"><div class="service-card-content"><div class="service-topline"><span class="service-no">03 / МЕТРОЛОГИЯ</span><span class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/><path d="M12 3.5v3M20.5 12h-3M12 20.5v-3M3.5 12h3M17.9 6.1l-2.1 2.1"/></svg></span></div><div class="service-bottom"><small>Контроль измерений</small><h3>Метрологическая экспертиза</h3><p>Оценка метрологической составляющей технических решений и документации.</p></div><span class="service-arrow">↗</span></div></a>
+        <a class="service-card" href="#contact"><img src="assets/metrology.jpg" alt="Поверка средств измерений" loading="lazy"><div class="service-card-content"><div class="service-topline"><span class="service-no">04 / ПОВЕРКА</span><span class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5z"/><path d="m8 12 2.5 2.5L16.5 8.5"/><path d="M8 2.5v2.5M16 2.5v2.5"/></svg></span></div><div class="service-bottom"><small>Средства измерений</small><h3>Поверка</h3><p>Поверочные работы в рамках подтверждённых полномочий исполнителя.</p></div><span class="service-arrow">↗</span></div></a>
+        <a class="service-card" href="#contact"><img src="assets/workshop.jpg" alt="Монтаж промышленного газового оборудования" loading="lazy"><div class="service-card-content"><div class="service-topline"><span class="service-no">05 / РЕАЛИЗАЦИЯ</span><span class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11H4Z"/><path d="M9 20v-6h6v6M8 10h.01M16 10h.01M12 4V2"/></svg></span></div><div class="service-bottom"><small>Монтажные работы</small><h3>Монтаж и сдача</h3><p>Монтаж оборудования и сопровождение завершающих этапов реализации объекта.</p></div><span class="service-arrow">↗</span></div></a>
+        <a class="service-card" href="#contact"><img src="assets/engineer-pipeline.jpg" alt="Техническое обслуживание газовой системы" loading="lazy"><div class="service-card-content"><div class="service-topline"><span class="service-no">06 / ЭКСПЛУАТАЦИЯ</span><span class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 8A8 8 0 0 0 5 6L3.5 8"/><path d="M3.5 3.5V8H8M4.5 16A8 8 0 0 0 19 18l1.5-2"/><path d="M20.5 20.5V16H16"/></svg></span></div><div class="service-bottom"><small>После запуска</small><h3>Сервис и обслуживание</h3><p>Техническое обслуживание оборудования и сопровождение действующих объектов.</p></div><span class="service-arrow">↗</span></div></a>
+      </div>
+    </div></section>
+
+    <section class="section cycle" id="cycle"><div class="cycle-blueprint" aria-hidden="true"><svg viewBox="0 0 700 500" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M25 350H180V270H310V160H465V250H630V390H680M180 350V440H310V390H465V250" stroke="#C6D0C8" stroke-opacity=".34" stroke-width="2"/><circle cx="180" cy="350" r="15" stroke="#D8D1C2" stroke-opacity=".7"/><circle cx="310" cy="270" r="15" stroke="#D8D1C2" stroke-opacity=".7"/><circle cx="465" cy="250" r="15" stroke="#D8D1C2" stroke-opacity=".7"/><circle cx="630" cy="390" r="15" stroke="#D8D1C2" stroke-opacity=".7"/><path d="M310 160V80H465V160M420 250V330H550" stroke="#C6D0C8" stroke-opacity=".28" stroke-width="2" stroke-dasharray="6 7"/></svg></div><div class="container">
+      <div class="section-head section-head-mark" data-mark="02 / PROCESS" data-reveal><div><div class="eyebrow">Комплексные решения</div><h2 class="section-title">Весь процесс —<br>в одной инженерной логике.</h2></div><p>Можно подключиться на отдельном этапе или объединить несколько направлений в единый проектный контур.</p></div>
+      <div class="cycle-stage" data-reveal>
+        <div class="cycle-tabs" role="tablist" aria-label="Этапы реализации проекта">
+          <button class="cycle-tab" role="tab" aria-selected="true" data-step="0"><b>01</b><span>Задача и проект</span><i>↗</i></button>
+          <button class="cycle-tab" role="tab" aria-selected="false" data-step="1"><b>02</b><span>Подбор оборудования</span><i>↗</i></button>
+          <button class="cycle-tab" role="tab" aria-selected="false" data-step="2"><b>03</b><span>Метрология</span><i>↗</i></button>
+          <button class="cycle-tab" role="tab" aria-selected="false" data-step="3"><b>04</b><span>Монтаж и запуск</span><i>↗</i></button>
+          <button class="cycle-tab" role="tab" aria-selected="false" data-step="4"><b>05</b><span>Сервис и эксплуатация</span><i>↗</i></button>
+        </div>
+        <div class="cycle-detail" id="cycleDetail" role="tabpanel"><img id="cycleImage" src="assets/factory.jpg" alt="Инженерная работа над проектом"><div class="cycle-detail-content"><small id="cycleKicker">Этап 01 / Инжиниринг</small><h3 id="cycleTitle">Сначала понимаем задачу.</h3><p id="cycleText">Изучаем исходные данные объекта, определяем технические требования и формируем инженерное решение, которое можно реализовать и сопровождать.</p><a class="cycle-detail-cta" href="#contact">Обсудить задачу <span>↗</span></a></div></div>
+      </div>
+      <div class="cycle-bottom"><span>Состав работ определяется задачей объекта и договорённостями с заказчиком.</span><span>01 — 05 / ПОЛНЫЙ ЦИКЛ</span></div>
+    </div></section>
+
+    <section class="section shop-teaser-section" id="equipment"><div class="container">
+      <div class="shop-teaser" data-reveal>
+        <div class="shop-teaser-copy">
+          <div class="eyebrow">Магазин оборудования / Каталог</div>
+          <div class="shop-teaser-index">01 — 15+</div>
+          <h2 class="section-title">Техническое оснащение<br><span>для газовых систем.</span></h2>
+          <p>Счётчики и комплексы учёта, ГРПШ, регуляторы давления, котельное оборудование, телеметрия и промышленные горелки. Подбирайте позиции в отдельном каталоге и отправляйте единый запрос на комплектацию.</p>
+          <div class="shop-teaser-actions"><a class="btn btn-primary" href="shop.html">Перейти в магазин <span class="arrow">↗</span></a><a class="text-link" href="shop.html#catalog">Посмотреть категории <span>→</span></a></div>
+          <div class="shop-teaser-tags"><span>Учёт газа</span><span>Газорегулирование</span><span>Теплоснабжение</span><span>Автоматизация</span></div>
+        </div>
+        <a class="shop-teaser-visual" href="shop.html" aria-label="Открыть каталог оборудования">
+          <img src="assets/gas-skid.jpg" alt="Промышленное газовое оборудование" loading="lazy">
+          <div class="shop-teaser-visual-overlay"></div>
+          <div class="shop-teaser-caption"><small>КАТАЛОГ ГК ГАЗЭКСПЕРТ</small><strong>Оборудование<br>под задачу объекта</strong><span>Открыть каталог ↗</span></div>
+          <div class="shop-teaser-visual-mark">G / E</div>
+        </a>
+      </div>
+    </div></section>
+    <section class="section industries" id="industries"><div class="container">
+      <div class="section-head section-head-mark" data-mark="04 / INDUSTRIES" data-reveal><div><div class="eyebrow">Кому помогаем</div><h2 class="section-title">Понимаем специфику<br>разных объектов.</h2></div><p>У каждого заказчика свои критерии выбора подрядчика. Мы выстраиваем работу вокруг задачи конкретного предприятия и его технических требований.</p></div>
+      <div class="industry-grid stagger" data-reveal>
+        <article class="industry-card"><img src="assets/gas-skid.jpg" alt="Промышленная газовая инфраструктура" loading="lazy"><div class="industry-copy"><small>01 / Промышленность</small><h3>Производственные предприятия и промышленные площадки</h3></div></article>
+        <article class="industry-card"><img src="assets/engineer-pipeline.jpg" alt="Газораспределительная инфраструктура" loading="lazy"><div class="industry-copy"><small>02 / Газовое хозяйство</small><h3>Газораспределительные организации</h3></div></article>
+        <article class="industry-card"><img src="assets/modular-boiler.jpg" alt="Котельные и энергетика" loading="lazy"><div class="industry-copy"><small>03 / Энергетика</small><h3>Котельные и энергетические объекты</h3></div></article>
+        <article class="industry-card"><img src="assets/workshop.jpg" alt="Монтажная площадка" loading="lazy"><div class="industry-copy"><small>04 / Строительство</small><h3>Генеральные подрядчики</h3></div></article>
+        <article class="industry-card"><img src="assets/metrology-tech.jpg" alt="Инженерные измерения" loading="lazy"><div class="industry-copy"><small>05 / Проектирование</small><h3>Проектные и инжиниринговые организации</h3></div></article>
+      </div>
+    </div></section>
+
+    <section class="section projects" id="projects"><div class="container">
+      <div class="section-head section-head-mark" data-mark="05 / EXPERIENCE" data-reveal><div><div class="eyebrow">Практический опыт</div><h2 class="section-title">Инженерия видна<br>в деталях.</h2></div><p>Более 100 объектов в портфеле компании. Показываем производственные процессы и техническую работу, стоящие за результатом.</p></div>
+      <div class="project-feature" data-reveal>
+        <button class="project-main gallery-open" type="button" data-src="assets/factory.jpg" data-caption="Производственные процессы и подготовка оборудования"><img src="assets/factory.jpg" alt="Производственные процессы и подготовка оборудования" loading="lazy"><div class="project-main-copy"><small>Технические процессы / 01</small><h3>Решения начинаются с инженерной проработки.</h3><p>Кадры из видеоматериала компании. Подробные кейсы с объектами и результатами добавляются после согласования публикации.</p></div></button>
+        <div class="project-side"><button class="project-small gallery-open" type="button" data-src="assets/metrology.jpg" data-caption="Измерительные приборы и метрологические операции"><img src="assets/metrology.jpg" alt="Измерительные приборы и метрологические операции" loading="lazy"><span>Метрология и измерения ↗</span></button><button class="project-small gallery-open" type="button" data-src="assets/logistics.jpg" data-caption="Подготовка оборудования и логистика"><img src="assets/logistics.jpg" alt="Подготовка оборудования и логистика" loading="lazy"><span>Комплектация и логистика ↗</span></button></div>
+      </div>
+      <p class="project-note">Фото в этом блоке — кадры из предоставленного видеоматериала. Дополнительные фотографии в других блоках используются как иллюстрации отраслевых направлений и не являются подтверждением конкретных реализованных объектов.</p>
+    </div></section>
+
+    <section class="section why"><div class="container why-grid">
+      <div data-reveal="left"><div class="eyebrow" style="color:var(--acid)">Почему ГК Газэксперт</div><h2>Не набор подрядчиков.<br>Единая инженерная логика.</h2></div>
+      <div class="why-copy" data-reveal="right"><p>Когда проектирование, комплектация, монтаж и метрологические процедуры согласованы между собой, заказчику проще управлять реализацией проекта и контролировать его этапы. ГК Газэксперт может подключиться к отдельной задаче или объединить несколько направлений в комплексное решение.</p><div class="why-points"><div><strong>100+</strong><span>реализованных объектов</span></div><div><strong>360°</strong><span>подход к задачам объекта</span></div><div><strong>РФ</strong><span>география работы</span></div></div></div>
+    </div></section>
+
+    <section class="section faq"><div class="container faq-layout">
+      <div class="faq-intro" data-reveal="left"><div class="eyebrow">Вопросы и ответы</div><h2>Перед началом проекта.</h2><p>Коротко отвечаем на вопросы, которые часто возникают при выборе инженерного партнёра.</p></div>
+      <div class="faq-list" data-reveal="right">
+        <div class="faq-item open"><button class="faq-question" aria-expanded="true">Можно обратиться только за одной услугой?<i>+</i></button><div class="faq-answer"><div><p>Да. Можно обратиться за отдельным этапом — например, подбором оборудования, проектированием, метрологическими работами, монтажом или обслуживанием. Состав работ определяется задачей и договором.</p></div></div></div>
+        <div class="faq-item"><button class="faq-question" aria-expanded="false">Работаете ли вы с объектами в регионах России?<i>+</i></button><div class="faq-answer"><div><p>Компания ориентируется на работу с заказчиками по всей России. Возможность и условия выполнения конкретных работ уточняются по адресу объекта, составу задачи и графику проекта.</p></div></div></div>
+        <div class="faq-item"><button class="faq-question" aria-expanded="false">Можно направить техническое задание или спецификацию?<i>+</i></button><div class="faq-answer"><div><p>Да. В форме обращения предусмотрено поле для прикрепления технического задания, спецификации или другой исходной документации. Это поможет быстрее понять состав задачи.</p></div></div></div>
+        <div class="faq-item"><button class="faq-question" aria-expanded="false">Можно заказать комплекс работ под ключ?<i>+</i></button><div class="faq-answer"><div><p>Да, можно обсудить объединение нескольких этапов — от проектирования и поставки до монтажа, сдачи и последующего обслуживания. Конкретный состав и границы ответственности фиксируются в договоре.</p></div></div></div>
+      </div>
+    </div></section>
+
+    <section class="section contact" id="contact"><div class="container contact-layout">
+      <div class="contact-copy" data-reveal="left"><div class="eyebrow">Обсудим вашу задачу</div><h2>Есть техническая задача?<br><span>Найдём решение.</span></h2><p>Расскажите о вашем объекте. Уточним исходные данные и определим, чем можем помочь: проектированием, подбором оборудования, метрологией, монтажом или обслуживанием.</p><div class="contact-points"><span><i></i> Можно приложить техническое задание</span><span><i></i> Работаем с заказчиками по всей России</span><span><i></i> Отдельные услуги и комплексные проекты</span></div></div>
+      <form class="lead-form" id="leadForm" data-reveal="right"><h3>Обсудить проект</h3><p>Оставьте контакты — обсудим техническую задачу.</p>
+        <div class="form-grid"><div class="field"><label for="name">Ваше имя</label><input id="name" name="name" placeholder="Как к вам обращаться" autocomplete="name" required></div><div class="field"><label for="phone">Телефон</label><input id="phone" name="phone" type="tel" placeholder="+7 ___ ___-__-__" autocomplete="tel" required></div><div class="field"><label for="company">Компания</label><input id="company" name="company" placeholder="Название организации" autocomplete="organization"></div><div class="field"><label for="email">E-mail</label><input id="email" name="email" type="email" placeholder="name@company.ru" autocomplete="email" required></div><div class="field full"><label for="service">Что вас интересует?</label><select id="service" name="service"><option>Комплексный проект</option><option>Проектирование</option><option>Поставка оборудования</option><option>Метрологическая экспертиза</option><option>Поверка средств измерений</option><option>Монтаж и сдача объекта</option><option>Сервис и обслуживание</option></select></div><div class="field full"><label for="message">Кратко опишите задачу</label><textarea id="message" name="message" placeholder="Тип объекта, регион, что необходимо выполнить..."></textarea></div><div class="field full"><label for="brief">Техническое задание или спецификация</label><input id="brief" name="brief" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.zip"></div></div>
+        <label class="consent"><input type="checkbox" required><span>Согласен(на) на обработку персональных данных. Перед публикацией добавьте ссылку на утверждённую политику обработки персональных данных.</span></label>
+        <div class="form-actions"><button class="btn btn-primary" type="submit">Отправить запрос <span class="arrow">↗</span></button><small>Заявка направляется на корпоративную почту. Для серверной отправки используется обработчик send-mail.php.</small></div><div class="form-success" id="formSuccess" role="status" aria-live="polite"></div>
+      </form>
+    </div></section>
+
+
+    <section class="objects-strip" aria-label="Реализованные объекты и инженерные решения">
+      <div class="container objects-strip-head">
+        <div>
+          <div class="objects-strip-kicker">Портфолио / Практический опыт</div>
+          <h2 class="objects-strip-title">Реализованные <span>объекты.</span></h2>
+        </div>
+        <div class="objects-strip-meta">
+          <span>Фрагменты оборудования и инженерных решений из видеоматериала ГК ГАЗЭКСПЕРТ.</span>
+          <span class="objects-strip-count"><strong>100+</strong><small>объектов</small></span>
+        </div>
+      </div>
+      <div class="objects-marquee" role="region" aria-label="Лента реализованных объектов. Наведите курсор, чтобы остановить прокрутку.">
+        <div class="objects-marquee-track">
+          <div class="objects-marquee-set">
+            <button class="object-marquee-card gallery-open" type="button" data-src="assets/object-modular.jpg" data-caption="Модульный инженерный объект — кадр из видеоматериала ГК ГАЗЭКСПЕРТ" aria-label="Посмотреть модульный инженерный объект">
+              <img src="assets/object-modular.jpg" alt="Модульный инженерный объект" loading="lazy"><span class="object-marquee-index">OBJECT / 01</span><span class="object-marquee-copy"><span><small>Модульные решения</small><strong>Инженерный модуль</strong></span><i class="object-marquee-arrow">↗</i></span>
+            </button>
+            <button class="object-marquee-card gallery-open" type="button" data-src="assets/object-thermal.jpg" data-caption="Промышленное тепловое оборудование — кадр из видеоматериала ГК ГАЗЭКСПЕРТ" aria-label="Посмотреть тепловое оборудование">
+              <img src="assets/object-thermal.jpg" alt="Промышленное тепловое оборудование" loading="lazy"><span class="object-marquee-index">OBJECT / 02</span><span class="object-marquee-copy"><span><small>Теплоэнергетика</small><strong>Тепловое оборудование</strong></span><i class="object-marquee-arrow">↗</i></span>
+            </button>
+            <button class="object-marquee-card gallery-open" type="button" data-src="assets/object-boiler.jpg" data-caption="Промышленный котельный агрегат — кадр из видеоматериала ГК ГАЗЭКСПЕРТ" aria-label="Посмотреть котельный агрегат">
+              <img src="assets/object-boiler.jpg" alt="Промышленный котельный агрегат" loading="lazy"><span class="object-marquee-index">OBJECT / 03</span><span class="object-marquee-copy"><span><small>Котельное оборудование</small><strong>Промышленный агрегат</strong></span><i class="object-marquee-arrow">↗</i></span>
+            </button>
+            <button class="object-marquee-card gallery-open" type="button" data-src="assets/object-gas-node.jpg" data-caption="Газовые узлы и трубопроводы — кадр из видеоматериала ГК ГАЗЭКСПЕРТ" aria-label="Посмотреть газовые узлы">
+              <img src="assets/object-gas-node.jpg" alt="Газовые узлы и трубопроводы" loading="lazy"><span class="object-marquee-index">OBJECT / 04</span><span class="object-marquee-copy"><span><small>Газовое хозяйство</small><strong>Узлы и трубопроводы</strong></span><i class="object-marquee-arrow">↗</i></span>
+            </button>
+            <button class="object-marquee-card gallery-open" type="button" data-src="assets/object-boiler-arcus.jpg" data-caption="Котельная установка — кадр из видеоматериала ГК ГАЗЭКСПЕРТ" aria-label="Посмотреть котельную установку">
+              <img src="assets/object-boiler-arcus.jpg" alt="Котельная установка" loading="lazy"><span class="object-marquee-index">OBJECT / 05</span><span class="object-marquee-copy"><span><small>Промышленное теплоснабжение</small><strong>Котельная установка</strong></span><i class="object-marquee-arrow">↗</i></span>
+            </button>
+          </div>
+          <div class="objects-marquee-set" aria-hidden="true">
+            <div class="object-marquee-card"><img src="assets/object-modular.jpg" alt="" loading="lazy"><span class="object-marquee-index">OBJECT / 01</span><span class="object-marquee-copy"><span><small>Модульные решения</small><strong>Инженерный модуль</strong></span><i class="object-marquee-arrow">↗</i></span></div>
+            <div class="object-marquee-card"><img src="assets/object-thermal.jpg" alt="" loading="lazy"><span class="object-marquee-index">OBJECT / 02</span><span class="object-marquee-copy"><span><small>Теплоэнергетика</small><strong>Тепловое оборудование</strong></span><i class="object-marquee-arrow">↗</i></span></div>
+            <div class="object-marquee-card"><img src="assets/object-boiler.jpg" alt="" loading="lazy"><span class="object-marquee-index">OBJECT / 03</span><span class="object-marquee-copy"><span><small>Котельное оборудование</small><strong>Промышленный агрегат</strong></span><i class="object-marquee-arrow">↗</i></span></div>
+            <div class="object-marquee-card"><img src="assets/object-gas-node.jpg" alt="" loading="lazy"><span class="object-marquee-index">OBJECT / 04</span><span class="object-marquee-copy"><span><small>Газовое хозяйство</small><strong>Узлы и трубопроводы</strong></span><i class="object-marquee-arrow">↗</i></span></div>
+            <div class="object-marquee-card"><img src="assets/object-boiler-arcus.jpg" alt="" loading="lazy"><span class="object-marquee-index">OBJECT / 05</span><span class="object-marquee-copy"><span><small>Промышленное теплоснабжение</small><strong>Котельная установка</strong></span><i class="object-marquee-arrow">↗</i></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="container objects-strip-note"><span>Кадры взяты из предоставленного видеоматериала компании; подписи обозначают типы оборудования и решений, а не названия конкретных заказчиков.</span><a href="#projects">Подробнее о проектах ↓</a></div>
+    </section>
+
+  </main>
+
+  <footer class="footer"><div class="container"><div class="footer-main"><a class="brand footer-brand" href="#top" aria-label="ГК ГАЗЭКСПЕРТ — главная"><span class="footer-full-logo"><img src="assets/logo-gk-gazexpert.png" alt="Логотип ГАЗЭКСПЕРТ" /></span><span class="brand-name">ГК ГАЗЭКСПЕРТ<small>ИНЖЕНЕРНЫЕ РЕШЕНИЯ</small></span></a><nav class="footer-nav"><a href="#services">Услуги</a><a href="#group">Группа компаний</a><a href="#cycle">Полный цикл</a><a href="shop.html">Магазин</a><a href="#projects">Объекты</a><a href="#contact">Контакты</a></nav></div><div class="footer-bottom"><span>© ГК Газэксперт. Концепция корпоративного сайта.</span><span>Дизайн-прототип · Контакты и реквизиты уточнить перед запуском</span></div></div></footer>
+
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографии"><div class="lightbox-inner"><button class="lightbox-close" id="lightboxClose" aria-label="Закрыть">×</button><img id="lightboxImage" src="" alt=""><div class="lightbox-caption"><span id="lightboxCaption"></span><span>ESC / закрыть</span></div></div></div>
+
+  <script>
+    // Mobile navigation
+    const menuToggle=document.getElementById('menuToggle');
+    const navLinks=document.getElementById('navLinks');
+    menuToggle.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuToggle.setAttribute('aria-expanded',String(open));menuToggle.textContent=open?'×':'☰';});
+    navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navLinks.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');menuToggle.textContent='☰';}));
+
+    // Sticky glass header + scroll progress
+    const header=document.getElementById('siteHeader');
+    const progress=document.getElementById('scrollProgress');
+    const onScroll=()=>{const y=window.scrollY;header.classList.toggle('scrolled',y>35);const max=document.documentElement.scrollHeight-window.innerHeight;progress.style.width=(max>0?y/max*100:0)+'%';};
+    window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+    // Reveal on scroll (respects reduced motion)
+    const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(!reduceMotion && 'IntersectionObserver' in window){
+      const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');revealObserver.unobserve(entry.target);}}),{threshold:.12,rootMargin:'0px 0px -35px 0px'});
+      document.querySelectorAll('[data-reveal],.stagger').forEach(el=>revealObserver.observe(el));
+    }else{document.querySelectorAll('[data-reveal],.stagger').forEach(el=>el.classList.add('visible'));}
+
+    // Hero cursor glow (desktop only)
+    const hero=document.querySelector('.hero'),spot=document.getElementById('heroSpot');
+    if(hero && spot && window.matchMedia('(pointer:fine)').matches && !reduceMotion){hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();spot.style.left=(e.clientX-r.left)+'px';spot.style.top=(e.clientY-r.top)+'px';});}
+
+    // Count-up proof point
+    const counter=document.querySelector('[data-counter]');
+    if(counter && !reduceMotion && 'IntersectionObserver' in window){const obs=new IntersectionObserver(entries=>{if(entries[0].isIntersecting){const end=Number(counter.dataset.counter);let start=0;const startAt=performance.now();const tick=now=>{const t=Math.min((now-startAt)/1200,1);const eased=1-Math.pow(1-t,3);counter.textContent=Math.round(start+(end-start)*eased)+counter.dataset.suffix;if(t<1)requestAnimationFrame(tick);};requestAnimationFrame(tick);obs.disconnect();}},{threshold:.6});obs.observe(counter);}else if(counter){counter.textContent=counter.dataset.counter+counter.dataset.suffix;}
+
+    // Interactive full-cycle tabs
+    const cycleSteps=[
+      {k:'Этап 01 / Инжиниринг',t:'Сначала понимаем задачу.',p:'Изучаем исходные данные объекта, определяем технические требования и формируем инженерное решение, которое можно реализовать и сопровождать.',img:'assets/factory.jpg',alt:'Инженерная работа над проектом'},
+      {k:'Этап 02 / Комплектация',t:'Подбираем оборудование под объект.',p:'Сопоставляем параметры проекта, характеристики оборудования и условия эксплуатации. Формируем состав поставки с учётом технической задачи.',img:'assets/gas-skid.jpg',alt:'Комплекс промышленного газового оборудования'},
+      {k:'Этап 03 / Метрология',t:'Учитываем точность измерений.',p:'Метрологическая экспертиза и поверочные работы рассматриваются как важная часть корректной работы измерительной системы и документации.',img:'assets/metrology-tech.jpg',alt:'Специалист работает с измерительным прибором'},
+      {k:'Этап 04 / Реализация',t:'Переходим от проекта к объекту.',p:'Организуем монтажные работы и сопровождаем завершающие этапы реализации в соответствии с согласованным составом и границами ответственности.',img:'assets/workshop.jpg',alt:'Монтажные и производственные процессы'},
+      {k:'Этап 05 / Эксплуатация',t:'Остаёмся рядом после запуска.',p:'Обслуживание и техническое сопровождение помогают поддерживать оборудование в рабочем состоянии в течение согласованного периода эксплуатации.',img:'assets/engineer-pipeline.jpg',alt:'Технический специалист на промышленном объекте'}
+    ];
+    const tabs=[...document.querySelectorAll('.cycle-tab')],cycleDetail=document.getElementById('cycleDetail');
+    function setCycleStep(index){const s=cycleSteps[index];tabs.forEach((tab,i)=>tab.setAttribute('aria-selected',String(i===index)));cycleDetail.classList.add('switching');setTimeout(()=>{document.getElementById('cycleImage').src=s.img;document.getElementById('cycleImage').alt=s.alt;document.getElementById('cycleKicker').textContent=s.k;document.getElementById('cycleTitle').textContent=s.t;document.getElementById('cycleText').textContent=s.p;cycleDetail.classList.remove('switching');},220);}
+    tabs.forEach(tab=>tab.addEventListener('click',()=>setCycleStep(Number(tab.dataset.step))));
+
+    const ORDER_EMAIL = 'Gazts-96@yandex.ru'; // Адрес из материалов каталога-поставщика; подтвердить перед публикацией.
+    function mailtoFallback(subject,body){const link='mailto:'+ORDER_EMAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);window.location.href=link;}
+    async function sendPayload(payload,form,successNode,subject,body){
+      try{
+        const response=await fetch('send-mail.php',{method:'POST',body:payload instanceof FormData?payload:JSON.stringify(payload),headers:payload instanceof FormData?{}:{'Content-Type':'application/json'}});
+        const result=await response.json();if(!response.ok||!result.success)throw new Error(result.message||'Не удалось отправить заявку.');
+        successNode.textContent=result.message||'Заявка отправлена.';successNode.classList.remove('error');successNode.style.display='block';
+        if(form)form.reset();return true;
+      }catch(error){
+        mailtoFallback(subject,body);
+        successNode.textContent='Открываем почтовую программу с подготовленным письмом. Проверьте адрес получателя и нажмите «Отправить» в вашей почте.';successNode.classList.remove('error');successNode.style.display='block';return false;
+      }
+    }
+
+    // Contact form sends a lead to the same mail handler; mailto is used as a fallback for static preview.
+    const leadForm=document.getElementById('leadForm');
+    leadForm.addEventListener('submit',async event=>{event.preventDefault();const fd=new FormData(leadForm);const summary=`Заявка с сайта ГК Газэксперт\nИмя: ${fd.get('name')}\nТелефон: ${fd.get('phone')}\nНаправление: ${fd.get('service')}\nСообщение: ${fd.get('message')}`;
+      const success=document.getElementById('formSuccess');success.textContent='';success.style.display='none';await sendPayload(fd,leadForm,success,'Заявка на проект — ГК Газэксперт',summary);
+    });
+
+    // FAQ accordion
+    document.querySelectorAll('.faq-question').forEach(btn=>btn.addEventListener('click',()=>{const item=btn.closest('.faq-item');const opening=!item.classList.contains('open');document.querySelectorAll('.faq-item').forEach(el=>{el.classList.remove('open');el.querySelector('.faq-question').setAttribute('aria-expanded','false');});if(opening){item.classList.add('open');btn.setAttribute('aria-expanded','true');}}));
+
+    // Photo lightbox
+    const lightbox=document.getElementById('lightbox'),lightboxImage=document.getElementById('lightboxImage'),lightboxCaption=document.getElementById('lightboxCaption');
+    function closeLightbox(){lightbox.classList.remove('open');document.body.style.overflow='';}
+    document.querySelectorAll('.gallery-open').forEach(btn=>btn.addEventListener('click',()=>{lightboxImage.src=btn.dataset.src;lightboxCaption.textContent=btn.dataset.caption||'';lightbox.classList.add('open');document.body.style.overflow='hidden';}));
+    document.getElementById('lightboxClose').addEventListener('click',closeLightbox);
+    lightbox.addEventListener('click',e=>{if(e.target===lightbox)closeLightbox();});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox();});
+
+    // Demo form: validate and show honest prototype notice, no false submission
+    document.getElementById('leadForm').addEventListener('submit',event=>{event.preventDefault();document.getElementById('formSuccess').style.display='block';document.getElementById('formSuccess').scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'nearest'});});
+
+
+    // Interactive group-of-companies diagram. Company details are based on the supplied group profile image.
+    const groupCompanies = {
+      'ek-center': {
+        index:'01 / 06', name:'ООО ЕК Центр Экспертиз',
+        description:'Разработка проектов газоснабжения. Монтаж и сдача УКУГ в эксплуатацию. Обслуживание котельных и узлов учёта газа. Поверка, ремонт УКУГ и вспомогательного оборудования. Является официальным сервисным центром производителей: ООО «ТауГаз», НПП «Ирвис», ООО «Техномер». Совместно с уральским филиалом АСМС проводит обучение по программам повышения квалификации в области метрологии.',
+        tags:['Проектирование газоснабжения','Монтаж и сдача УКУГ','Обслуживание','Поверка и ремонт','Обучение в области метрологии'],
+        link:'#services', linkText:'Услуги и сервис'
+      },
+      'gazteplosnab': {
+        index:'02 / 06', name:'ООО ГазТеплоСнаб',
+        description:'Поставка ГРПШ, МКНР, БМК, котлов и горелок. Является дилером ООО «Техномер», ООО «Термогаз», ИСЦ «Автоматизация» и других производителей.',
+        tags:['Поставка оборудования','ГРПШ','МКНР и БМК','Котлы и горелки','Дилерские поставки'],
+        link:'#equipment', linkText:'Каталог оборудования'
+      },
+      'so-center': {
+        index:'03 / 06', name:'ООО СО Центр Экспертиз',
+        description:'Поставка газового измерительного оборудования, метрологическая экспертиза проектов, строительно-монтажные работы. Является дилером НПП «ИРВИС», ООО «ТАУГАЗ», оказывает услуги в области метрологии совместно с ФБУ «УРАЛТЕСТ».',
+        tags:['Газоизмерительное оборудование','Метрологическая экспертиза','Строительно-монтажные работы','Метрологические услуги'],
+        link:'#services', linkText:'Экспертиза и монтаж'
+      },
+      'isc-auto': {
+        index:'04 / 06', name:'ООО ИСЦ «Автоматизация»',
+        description:'Производитель БМК (блочно-модульных котельных), МКНР (модульных котлов наружного применения), ГРПШ (газораспределительных пунктов шкафных).',
+        tags:['Собственное производство','БМК','МКНР','ГРПШ'],
+        link:'#equipment', linkText:'Оборудование группы'
+      },
+      'teplobox': {
+        index:'05 / 06', name:'ООО «ТЕПЛОБОКС»',
+        description:'Производство конденсационных котлов «Галиев» и малогабаритных тепловых установок.',
+        tags:['Производство','Котлы «Галиев»','Малогабаритные тепловые установки'],
+        link:'#equipment', linkText:'Котельное оборудование'
+      },
+      'sk-orenteks': {
+        index:'06 / 06', name:'ООО СК-Орентекс',
+        description:'Строительство наружного газопровода и подготовка исполнительно-технической документации.',
+        tags:['Строительство газопроводов','Наружные сети','Исполнительно-техническая документация'],
+        link:'#services', linkText:'Монтажные направления'
+      }
+    };
+    const groupNodes = [...document.querySelectorAll('.group-node[data-company]')];
+    const groupPanel = document.getElementById('groupCompanyPanel');
+    if(groupNodes.length && groupPanel){
+      const detailIndex = document.getElementById('groupDetailIndex');
+      const detailTitle = document.getElementById('groupDetailTitle');
+      const detailText = document.getElementById('groupDetailText');
+      const detailTags = document.getElementById('groupDetailTags');
+      const detailLink = document.getElementById('groupDetailLink');
+      let groupSwitchTimer;
+      function selectGroupCompany(node){
+        const info = groupCompanies[node.dataset.company];
+        if(!info) return;
+        groupNodes.forEach(item=>{
+          const active=item===node;
+          item.classList.toggle('is-active',active);
+          item.setAttribute('aria-selected',String(active));
+          item.tabIndex=active?0:-1;
+        });
+        groupPanel.classList.add('is-changing');
+        clearTimeout(groupSwitchTimer);
+        groupSwitchTimer=setTimeout(()=>{
+          detailIndex.textContent=info.index;
+          detailTitle.textContent=info.name;
+          detailText.textContent=info.description;
+          detailTags.innerHTML=info.tags.map(tag=>`<span>${tag}</span>`).join('');
+          detailLink.href=info.link;
+          detailLink.querySelector('span').textContent='↗';
+          detailLink.firstChild.textContent=info.linkText+' ';
+          groupPanel.classList.remove('is-changing');
+        },140);
+      }
+      groupNodes.forEach((node,index)=>{
+        node.tabIndex=index===0?0:-1;
+        node.addEventListener('click',()=>selectGroupCompany(node));
+        node.addEventListener('keydown',event=>{
+          if(event.key!=='ArrowRight'&&event.key!=='ArrowLeft'&&event.key!=='ArrowDown'&&event.key!=='ArrowUp') return;
+          event.preventDefault();
+          const direction=(event.key==='ArrowRight'||event.key==='ArrowDown')?1:-1;
+          const next=(index+direction+groupNodes.length)%groupNodes.length;
+          groupNodes[next].focus();
+          selectGroupCompany(groupNodes[next]);
+        });
+      });
+    }
+
+  </script>
+</body>
+</html>
